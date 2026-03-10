@@ -11,249 +11,110 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <style>
 :root {
-  --bg: #080a0d;
-  --s1: #0e1117;
-  --s2: #141820;
-  --s3: #1a1f2a;
-  --border: #1e2535;
-  --border2: #252d3d;
-  --text: #dde4f0;
-  --mid: #7a86a0;
-  --dim: #3d4a62;
-  --accent: #4f8eff;
-  --accent2: #3a7aff;
-  --green: #27d488;
-  --yellow: #f0b429;
-  --red: #ff4d6d;
-  --teal: #1de9b6;
-  --purple: #9b6dff;
-  --orange: #ff7043;
-  --safe-top: env(safe-area-inset-top,0px);
-  --safe-bottom: env(safe-area-inset-bottom,0px);
-  --nav-h: 64px;
+  --bg: #080a0d; --s1: #0e1117; --s2: #141820; --s3: #1a1f2a;
+  --border: #1e2535; --border2: #252d3d; --text: #dde4f0; --mid: #7a86a0; --dim: #3d4a62;
+  --accent: #4f8eff; --accent2: #3a7aff; --green: #27d488; --yellow: #f0b429;
+  --red: #ff4d6d; --teal: #1de9b6; --purple: #9b6dff; --orange: #ff7043;
+  --safe-top: env(safe-area-inset-top,0px); --safe-bottom: env(safe-area-inset-bottom,0px); --nav-h: 64px;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
 html,body{height:100%;overflow:hidden;background:var(--bg);}
 body{font-family:'Outfit',sans-serif;color:var(--text);display:flex;flex-direction:column;}
-
-/* ── NAV ── */
-.nav{
-  display:flex;align-items:stretch;
-  background:rgba(8,10,13,0.95);
-  backdrop-filter:blur(20px);
-  border-top:1px solid var(--border);
-  padding-bottom:var(--safe-bottom);
-  height:calc(var(--nav-h) + var(--safe-bottom));
-  flex-shrink:0;order:2;
-}
-.nav-btn{
-  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:4px;cursor:pointer;padding:8px 4px;
-  color:var(--dim);transition:color .2s;border:none;background:none;
-}
+.nav{display:flex;align-items:stretch;background:rgba(8,10,13,0.95);backdrop-filter:blur(20px);border-top:1px solid var(--border);padding-bottom:var(--safe-bottom);height:calc(var(--nav-h) + var(--safe-bottom));flex-shrink:0;order:2;}
+.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:8px 4px;color:var(--dim);transition:color .2s;border:none;background:none;}
 .nav-btn.active{color:var(--accent);}
 .nav-icon{font-size:20px;line-height:1;}
 .nav-label{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;}
-
-/* ── PAGES ── */
 .pages{flex:1;order:1;overflow:hidden;position:relative;}
-.page{
-  position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;
-  padding-bottom:20px;display:none;
-  -webkit-overflow-scrolling:touch;
-}
+.page{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding-bottom:20px;display:none;-webkit-overflow-scrolling:touch;}
 .page.active{display:block;}
-
-/* ── SHARED ── */
-.page-header{
-  position:sticky;top:0;z-index:50;
-  background:rgba(8,10,13,0.95);backdrop-filter:blur(20px);
-  padding:calc(var(--safe-top) + 14px) 18px 14px;
-  border-bottom:1px solid var(--border);
-}
+.page-header{position:sticky;top:0;z-index:50;background:rgba(8,10,13,0.95);backdrop-filter:blur(20px);padding:calc(var(--safe-top) + 14px) 18px 14px;border-bottom:1px solid var(--border);}
 .page-title{font-size:22px;font-weight:800;letter-spacing:-.02em;}
 .page-sub{font-size:12px;color:var(--mid);margin-top:2px;font-family:'JetBrains Mono',monospace;}
 .section{padding:16px 18px 0;}
-.section-title{
-  font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--dim);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;
-}
-.card{
-  background:var(--s1);border:1px solid var(--border);border-radius:14px;
-  padding:14px;margin-bottom:10px;
-}
+.section-title{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;}
+.card{background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px;}
 .mono{font-family:'JetBrains Mono',monospace;}
-
-/* ── TODAY TAB ── */
-.today-hero{
-  margin:16px 18px 0;padding:16px;
-  background:linear-gradient(135deg,rgba(79,142,255,.12),rgba(27,212,182,.08));
-  border:1px solid rgba(79,142,255,.2);border-radius:16px;
-}
+.today-hero{margin:16px 18px 0;padding:16px;background:linear-gradient(135deg,rgba(79,142,255,.12),rgba(27,212,182,.08));border:1px solid rgba(79,142,255,.2);border-radius:16px;}
 .hero-row{display:flex;align-items:center;justify-content:space-between;}
 .hero-pct{font-size:42px;font-weight:800;letter-spacing:-.04em;color:var(--accent);}
 .hero-label{font-size:13px;color:var(--mid);margin-top:2px;}
 .ring-wrap{position:relative;width:64px;height:64px;}
 .ring-wrap canvas{position:absolute;inset:0;}
-.ring-inner{
-  position:absolute;inset:0;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
-}
+.ring-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
 .ring-num{font-size:14px;font-weight:700;font-family:'JetBrains Mono',monospace;}
 .ring-den{font-size:10px;color:var(--mid);}
 .hero-bar{margin-top:12px;height:4px;background:var(--border);border-radius:2px;overflow:hidden;}
 .hero-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--teal));border-radius:2px;transition:width .5s cubic-bezier(.4,0,.2,1);}
-
-.time-chip{
-  display:inline-flex;align-items:center;gap:6px;
-  padding:5px 10px;border-radius:20px;
-  background:var(--s2);border:1px solid var(--border);
-  font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--mid);
-  margin:10px 18px 0;
-}
+.time-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:20px;background:var(--s2);border:1px solid var(--border);font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--mid);margin:10px 18px 0;}
 .live-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 2s infinite;}
 @keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
-
 .block-wrap{margin:12px 18px 0;}
-.block-hdr{
-  display:flex;align-items:center;gap:8px;margin-bottom:8px;
-  cursor:pointer;
-}
-.block-pill{
-  font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-  padding:3px 9px;border-radius:20px;white-space:nowrap;
-}
+.block-hdr{display:flex;align-items:center;gap:8px;margin-bottom:8px;cursor:pointer;}
+.block-pill{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:20px;white-space:nowrap;}
 .block-name{font-size:13px;font-weight:700;color:var(--mid);flex:1;}
 .block-count{font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--dim);}
 .block-chevron{font-size:12px;color:var(--dim);transition:transform .2s;}
 .block-chevron.open{transform:rotate(90deg);}
-
 .items-list{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
-.item{
-  display:flex;align-items:flex-start;gap:11px;
-  padding:11px 13px;background:var(--s1);
-  border:1px solid var(--border);border-radius:12px;
-  cursor:pointer;transition:all .18s;
-  -webkit-user-select:none;user-select:none;
-}
+.item{display:flex;align-items:flex-start;gap:11px;padding:11px 13px;background:var(--s1);border:1px solid var(--border);border-radius:12px;cursor:pointer;transition:all .18s;-webkit-user-select:none;user-select:none;}
 .item:active{transform:scale(.98);opacity:.8;}
 .item.done{background:var(--s2);border-color:transparent;}
 .item.done .iname{color:var(--dim);text-decoration:line-through;text-decoration-color:var(--dim);}
 .item.done .inote{opacity:.35;}
 .item.done .idose{opacity:.4;}
-.ichk{
-  width:22px;height:22px;border-radius:7px;border:1.5px solid var(--border2);
-  flex-shrink:0;display:flex;align-items:center;justify-content:center;
-  transition:all .2s;margin-top:1px;
-}
+/* NOT-TODAY: dimmed dashed row, non-interactive */
+.item.not-today{opacity:.35;cursor:default;pointer-events:none;border-style:dashed;}
+.item.not-today .iname{color:var(--dim);}
+.freq-badge{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:4px;white-space:nowrap;background:rgba(61,74,98,.2);color:var(--dim);border:1px solid var(--border);}
+.ichk{width:22px;height:22px;border-radius:7px;border:1.5px solid var(--border2);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;margin-top:1px;}
 .ichk svg{opacity:0;transform:scale(.4);transition:all .2s cubic-bezier(.4,0,.2,1);}
 .item.done .ichk svg{opacity:1;transform:scale(1);}
 .ibody{flex:1;min-width:0;}
 .irow{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;}
 .iname{font-size:15px;font-weight:700;line-height:1.2;}
-.idose{
-  font-size:10px;font-family:'JetBrains Mono',monospace;font-weight:500;
-  padding:2px 6px;border-radius:4px;white-space:nowrap;
-}
-.itag{
-  font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
-  padding:2px 6px;border-radius:4px;white-space:nowrap;
-}
+.idose{font-size:10px;font-family:'JetBrains Mono',monospace;font-weight:500;padding:2px 6px;border-radius:4px;white-space:nowrap;}
+.itag{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:4px;white-space:nowrap;}
 .inote{font-size:11px;color:var(--mid);margin-top:3px;line-height:1.4;}
-
-.cutoff-card{
-  margin:4px 18px 0;padding:13px 15px;border-radius:12px;
-  background:rgba(255,77,109,.07);border:1px solid rgba(255,77,109,.2);
-  display:flex;align-items:center;gap:11px;
-}
+.cutoff-card{margin:4px 18px 0;padding:13px 15px;border-radius:12px;background:rgba(255,77,109,.07);border:1px solid rgba(255,77,109,.2);display:flex;align-items:center;gap:11px;}
 .cutoff-icon{font-size:18px;flex-shrink:0;}
 .cutoff-title{font-size:13px;font-weight:800;color:var(--red);}
 .cutoff-sub{font-size:11px;color:var(--mid);margin-top:1px;}
-
-/* subjective quick-log */
 .quick-log{margin:14px 18px 0;}
 .metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-.metric-card{
-  background:var(--s1);border:1px solid var(--border);border-radius:12px;
-  padding:12px;
-}
+.metric-card{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:12px;}
 .metric-label{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mid);margin-bottom:8px;}
-.slider-wrap{position:relative;}
-.slider-val{
-  font-size:22px;font-weight:800;font-family:'JetBrains Mono',monospace;
-  margin-bottom:6px;
-}
-input[type=range]{
-  width:100%;-webkit-appearance:none;appearance:none;
-  height:4px;border-radius:2px;background:var(--border2);outline:none;
-}
-input[type=range]::-webkit-slider-thumb{
-  -webkit-appearance:none;width:20px;height:20px;border-radius:50%;
-  background:var(--accent);cursor:pointer;border:3px solid var(--bg);
-  box-shadow:0 0 0 1px var(--accent);
-}
+.slider-val{font-size:22px;font-weight:800;font-family:'JetBrains Mono',monospace;margin-bottom:6px;}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:4px;border-radius:2px;background:var(--border2);outline:none;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--accent);cursor:pointer;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--accent);}
 .metric-emoji{font-size:18px;margin-bottom:4px;}
-
-/* notes */
-.notes-area{
-  width:100%;background:var(--s2);border:1px solid var(--border2);
-  border-radius:10px;padding:10px;color:var(--text);font-family:'Outfit',sans-serif;
-  font-size:14px;resize:none;outline:none;min-height:80px;
-}
-.save-btn{
-  display:block;width:100%;margin-top:8px;padding:12px;
-  background:var(--accent2);border:none;border-radius:10px;
-  color:#fff;font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;
-  cursor:pointer;transition:all .2s;letter-spacing:.02em;
-}
+.notes-area{width:100%;background:var(--s2);border:1px solid var(--border2);border-radius:10px;padding:10px;color:var(--text);font-family:'Outfit',sans-serif;font-size:14px;resize:none;outline:none;min-height:80px;}
+.save-btn{display:block;width:100%;margin-top:8px;padding:12px;background:var(--accent2);border:none;border-radius:10px;color:#fff;font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;letter-spacing:.02em;}
 .save-btn:active{transform:scale(.98);opacity:.85;}
 .save-btn.saving{background:var(--green);}
-
-/* ── TRENDS TAB ── */
-.chart-card{
-  background:var(--s1);border:1px solid var(--border);border-radius:14px;
-  padding:14px;margin-bottom:10px;
-}
+.chart-card{background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px;}
 .chart-title{font-size:13px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:6px;}
 .chart-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
 .chart-wrap{position:relative;height:140px;}
 .range-tabs{display:flex;gap:6px;margin-bottom:10px;}
-.range-tab{
-  font-size:11px;font-weight:700;padding:5px 12px;border-radius:20px;
-  background:var(--s2);border:1px solid var(--border);color:var(--mid);
-  cursor:pointer;transition:all .15s;letter-spacing:.04em;
-}
+.range-tab{font-size:11px;font-weight:700;padding:5px 12px;border-radius:20px;background:var(--s2);border:1px solid var(--border);color:var(--mid);cursor:pointer;transition:all .15s;letter-spacing:.04em;}
 .range-tab.active{background:var(--accent);border-color:var(--accent);color:#fff;}
 .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;}
 .stat-box{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center;}
 .stat-val{font-size:20px;font-weight:800;font-family:'JetBrains Mono',monospace;}
 .stat-lbl{font-size:10px;color:var(--mid);margin-top:2px;font-weight:600;letter-spacing:.04em;}
 .stat-chg{font-size:10px;font-family:'JetBrains Mono',monospace;margin-top:2px;}
-.chg-up{color:var(--green);}
-.chg-dn{color:var(--red);}
-
-/* ── LABS TAB ── */
+.chg-up{color:var(--green);} .chg-dn{color:var(--red);}
 .lab-form{display:flex;flex-direction:column;gap:8px;margin-bottom:12px;}
 .lab-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
 .lab-input-wrap{display:flex;flex-direction:column;gap:4px;}
 .lab-input-label{font-size:11px;font-weight:600;color:var(--mid);letter-spacing:.04em;}
-.lab-input{
-  background:var(--s2);border:1px solid var(--border2);border-radius:8px;
-  padding:9px 11px;color:var(--text);font-family:'Outfit',sans-serif;font-size:14px;
-  outline:none;width:100%;transition:border-color .2s;
-}
+.lab-input{background:var(--s2);border:1px solid var(--border2);border-radius:8px;padding:9px 11px;color:var(--text);font-family:'Outfit',sans-serif;font-size:14px;outline:none;width:100%;transition:border-color .2s;}
 .lab-input:focus{border-color:var(--accent);}
-.lab-history{display:flex;flex-direction:column;gap:6px;}
-.lab-entry{
-  background:var(--s1);border:1px solid var(--border);border-radius:10px;
-  padding:11px 13px;
-}
+.lab-entry{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:11px 13px;}
 .lab-entry-date{font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--mid);margin-bottom:8px;}
 .lab-vals{display:flex;flex-wrap:wrap;gap:6px;}
-.lab-val-chip{
-  font-size:11px;padding:4px 9px;border-radius:6px;
-  background:var(--s2);border:1px solid var(--border2);
-}
+.lab-val-chip{font-size:11px;padding:4px 9px;border-radius:6px;background:var(--s2);border:1px solid var(--border2);}
 .lab-val-name{color:var(--mid);font-weight:600;}
 .lab-val-num{color:var(--text);font-family:'JetBrains Mono',monospace;font-weight:500;margin-left:4px;}
 .lab-val-chip.flag-high{background:rgba(255,77,109,.1);border-color:rgba(255,77,109,.25);}
@@ -265,106 +126,83 @@ input[type=range]::-webkit-slider-thumb{
 .compare-row:last-child{border-bottom:none;}
 .compare-name{font-size:11px;color:var(--mid);font-weight:600;}
 .compare-val{font-size:12px;font-family:'JetBrains Mono',monospace;font-weight:700;}
-
-/* ── AI TAB ── */
-.ai-hero{
-  margin:16px 18px 0;padding:16px;
-  background:linear-gradient(135deg,rgba(155,109,255,.1),rgba(79,142,255,.08));
-  border:1px solid rgba(155,109,255,.2);border-radius:16px;
-}
+.ai-hero{margin:16px 18px 0;padding:16px;background:linear-gradient(135deg,rgba(155,109,255,.1),rgba(79,142,255,.08));border:1px solid rgba(155,109,255,.2);border-radius:16px;}
 .ai-hero-title{font-size:16px;font-weight:800;margin-bottom:4px;}
 .ai-hero-sub{font-size:12px;color:var(--mid);line-height:1.5;}
 .ai-actions{display:flex;flex-direction:column;gap:8px;margin:14px 18px 0;}
-.ai-action-btn{
-  display:flex;align-items:center;gap:12px;
-  padding:14px;background:var(--s1);border:1px solid var(--border);border-radius:12px;
-  cursor:pointer;transition:all .18s;text-align:left;
-}
+.ai-action-btn{display:flex;align-items:center;gap:12px;padding:14px;background:var(--s1);border:1px solid var(--border);border-radius:12px;cursor:pointer;transition:all .18s;text-align:left;}
 .ai-action-btn:active{transform:scale(.98);}
 .ai-action-icon{font-size:24px;flex-shrink:0;}
 .ai-action-title{font-size:14px;font-weight:700;}
 .ai-action-sub{font-size:11px;color:var(--mid);margin-top:2px;}
-.ai-response{
-  margin:12px 18px 0;padding:16px;
-  background:var(--s1);border:1px solid var(--border);border-radius:14px;
-  display:none;
-}
+.ai-response{margin:12px 18px 0;padding:16px;background:var(--s1);border:1px solid var(--border);border-radius:14px;display:none;}
 .ai-response.visible{display:block;}
-.ai-response-header{
-  display:flex;align-items:center;gap:8px;margin-bottom:12px;
-  font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--purple);
-}
+.ai-response-header{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--purple);}
 .ai-response-body{font-size:13px;line-height:1.6;color:var(--text);white-space:pre-wrap;}
-.ai-loading{
-  display:flex;align-items:center;gap:8px;
-  font-size:13px;color:var(--mid);
-}
-.ai-spinner{
-  width:16px;height:16px;border:2px solid var(--border2);border-top-color:var(--purple);
-  border-radius:50%;animation:spin .8s linear infinite;
-}
+.ai-loading{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mid);}
+.ai-spinner{width:16px;height:16px;border:2px solid var(--border2);border-top-color:var(--purple);border-radius:50%;animation:spin .8s linear infinite;}
 @keyframes spin{to{transform:rotate(360deg);}}
 .ai-key-section{margin:14px 18px 0;}
 .key-input-wrap{display:flex;gap:8px;}
-.key-input{
-  flex:1;background:var(--s2);border:1px solid var(--border2);border-radius:8px;
-  padding:9px 11px;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:12px;
-  outline:none;
-}
+.key-input{flex:1;background:var(--s2);border:1px solid var(--border2);border-radius:8px;padding:9px 11px;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:12px;outline:none;}
 .key-input:focus{border-color:var(--accent);}
-.key-save-btn{
-  padding:9px 14px;background:var(--accent2);border:none;border-radius:8px;
-  color:#fff;font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;cursor:pointer;
-}
-
-/* ── colors by theme ── */
+.key-save-btn{padding:9px 14px;background:var(--accent2);border:none;border-radius:8px;color:#fff;font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;cursor:pointer;}
 .t-blue .block-pill{background:rgba(79,142,255,.15);color:#7ab3ff;}
-.t-blue .ichk{} .t-blue .item.done .ichk{background:rgba(79,142,255,.15);border-color:var(--accent);}
+.t-blue .item.done .ichk{background:rgba(79,142,255,.15);border-color:var(--accent);}
 .t-blue .idose{background:rgba(79,142,255,.1);color:#7ab3ff;}
-
 .t-green .block-pill{background:rgba(39,212,136,.12);color:var(--green);}
 .t-green .item.done .ichk{background:rgba(39,212,136,.15);border-color:var(--green);}
 .t-green .idose{background:rgba(39,212,136,.08);color:var(--green);}
-
 .t-purple .block-pill{background:rgba(155,109,255,.12);color:var(--purple);}
 .t-purple .item.done .ichk{background:rgba(155,109,255,.15);border-color:var(--purple);}
 .t-purple .idose{background:rgba(155,109,255,.1);color:var(--purple);}
-
 .t-teal .block-pill{background:rgba(29,233,182,.1);color:var(--teal);}
 .t-teal .item.done .ichk{background:rgba(29,233,182,.12);border-color:var(--teal);}
 .t-teal .idose{background:rgba(29,233,182,.08);color:var(--teal);}
-
 .tag-active{background:rgba(240,180,41,.1);color:var(--yellow);}
 .tag-daily{background:rgba(39,212,136,.08);color:var(--green);}
 .tag-new{background:rgba(255,77,109,.1);color:var(--red);}
 .tag-3xwk{background:rgba(79,142,255,.1);color:#7ab3ff;}
+.tag-1xwk{background:rgba(155,109,255,.1);color:var(--purple);}
+.loc-toggle{display:flex;gap:8px;margin-bottom:12px;}
+.loc-btn{flex:1;padding:10px 8px;border-radius:10px;border:1.5px solid var(--border2);background:var(--s2);color:var(--mid);font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;text-align:center;}
+.loc-btn.active-valley{border-color:var(--accent);background:rgba(79,142,255,.12);color:var(--accent);}
+.loc-btn.active-mountain{border-color:var(--teal);background:rgba(29,233,182,.1);color:var(--teal);}
+.loc-btn.active-travel{border-color:var(--yellow);background:rgba(240,180,41,.1);color:var(--yellow);}
 
-/* empty states */
-.empty{padding:30px;text-align:center;color:var(--dim);font-size:13px;}
 .empty-icon{font-size:32px;margin-bottom:8px;}
-
-/* toast */
-.toast{
-  position:fixed;bottom:calc(var(--nav-h) + var(--safe-bottom) + 12px);
-  left:50%;transform:translateX(-50%) translateY(20px);
-  background:var(--s3);border:1px solid var(--border2);border-radius:10px;
-  padding:10px 18px;font-size:13px;font-weight:600;
-  opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap;z-index:200;
+/* ── PAST DAY EDITOR MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);z-index:300;opacity:0;pointer-events:none;transition:opacity .25s;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal-sheet{position:fixed;bottom:0;left:0;right:0;z-index:301;background:var(--s1);border-radius:20px 20px 0 0;border-top:1px solid var(--border2);max-height:88vh;overflow-y:auto;transform:translateY(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);padding-bottom:var(--safe-bottom);}
+.modal-sheet.open{transform:translateY(0);}
+.modal-handle{width:36px;height:4px;background:var(--border2);border-radius:2px;margin:12px auto 0;}
+.modal-header{padding:14px 18px 12px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.modal-title{font-size:17px;font-weight:800;letter-spacing:-.02em;}
+.modal-close{font-size:20px;color:var(--dim);background:none;border:none;cursor:pointer;padding:4px 8px;}
+.modal-body{padding:16px 18px;}
+.past-day-btn{
+  display:flex;align-items:center;justify-content:space-between;
+  margin:12px 18px 0;padding:13px 15px;
+  background:var(--s2);border:1px solid var(--border2);border-radius:12px;
+  cursor:pointer;transition:all .18s;
 }
+.past-day-btn:active{transform:scale(.98);}
+.past-day-btn-label{font-size:13px;font-weight:700;color:var(--mid);}
+.past-day-btn-icon{font-size:18px;}
+.toast{position:fixed;bottom:calc(var(--nav-h) + var(--safe-bottom) + 12px);left:50%;transform:translateX(-50%) translateY(20px);background:var(--s3);border:1px solid var(--border2);border-radius:10px;padding:10px 18px;font-size:13px;font-weight:600;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap;z-index:200;}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 </style>
 </head>
 <body>
-
 <div class="pages">
 
-  <!-- ════════ TODAY ════════ -->
+  <!-- TODAY -->
   <div class="page active" id="page-today">
     <div class="page-header">
       <div class="page-title" id="todayTitle">Today</div>
       <div class="page-sub mono" id="todayDate"></div>
     </div>
-
     <div class="today-hero">
       <div class="hero-row">
         <div>
@@ -381,16 +219,13 @@ input[type=range]::-webkit-slider-thumb{
       </div>
       <div class="hero-bar"><div class="hero-bar-fill" id="heroBar"></div></div>
     </div>
-
     <div class="time-chip">
       <div class="live-dot"></div>
       <span id="nowTime"></span>
       <span style="color:var(--dim)">·</span>
       <span id="activeBlockChip" style="color:var(--accent)"></span>
     </div>
-
     <div id="blocksContainer"></div>
-
     <div class="cutoff-card">
       <div class="cutoff-icon">🚫</div>
       <div>
@@ -398,470 +233,279 @@ input[type=range]::-webkit-slider-thumb{
         <div class="cutoff-sub">Digestion blocks core temp drop needed for deep sleep.</div>
       </div>
     </div>
-
-    <!-- Quick Subjective Log -->
     <div class="quick-log">
-      <div class="section-title" style="margin-bottom:10px;">
-        Daily Check-In
-        <span class="mono" style="font-size:10px;color:var(--dim)" id="lastLogTime"></span>
+      <div class="section-title" style="margin-bottom:10px;">Daily Check-In <span class="mono" style="font-size:10px;color:var(--dim)" id="lastLogTime"></span></div>
+      <!-- Location toggle -->
+      <div class="loc-toggle">
+        <button class="loc-btn active-valley" id="locValley" onclick="setLocation('valley')">📍 Valley <span style="font-size:10px;font-weight:400;display:block;margin-top:1px;">4,800'</span></button>
+        <button class="loc-btn" id="locMountain" onclick="setLocation('mountain')">⛰️ Mountain <span style="font-size:10px;font-weight:400;display:block;margin-top:1px;">8,200'–10,500'</span></button>
+        <button class="loc-btn" id="locTravel" onclick="setLocation('travel')">✈️ Travel <span style="font-size:10px;font-weight:400;display:block;margin-top:1px;">Low elevation</span></button>
       </div>
       <div class="metric-grid">
-        <div class="metric-card">
-          <div class="metric-emoji" id="sleepEmoji">😴</div>
-          <div class="metric-label">Sleep Quality</div>
-          <div class="slider-val" id="sleepVal">5</div>
-          <input type="range" min="1" max="10" value="5" id="sleepSlider" oninput="updateSlider('sleep',this.value)">
-        </div>
-        <div class="metric-card">
-          <div class="metric-emoji" id="energyEmoji">⚡</div>
-          <div class="metric-label">Energy</div>
-          <div class="slider-val" id="energyVal">5</div>
-          <input type="range" min="1" max="10" value="5" id="energySlider" oninput="updateSlider('energy',this.value)">
-        </div>
-        <div class="metric-card">
-          <div class="metric-emoji" id="painEmoji">🦴</div>
-          <div class="metric-label">Back/Nerve Pain</div>
-          <div class="slider-val" id="painVal">5</div>
-          <input type="range" min="1" max="10" value="5" id="painSlider" oninput="updateSlider('pain',this.value)">
-        </div>
-        <div class="metric-card">
-          <div class="metric-emoji" id="moodEmoji">🧠</div>
-          <div class="metric-label">Mental Clarity</div>
-          <div class="slider-val" id="moodVal">5</div>
-          <input type="range" min="1" max="10" value="5" id="moodSlider" oninput="updateSlider('mood',this.value)">
-        </div>
+        <div class="metric-card"><div class="metric-emoji" id="sleepEmoji">😴</div><div class="metric-label">Sleep Quality</div><div class="slider-val" id="sleepVal">5</div><input type="range" min="1" max="10" value="5" id="sleepSlider" oninput="updateSlider('sleep',this.value)"></div>
+        <div class="metric-card"><div class="metric-emoji" id="energyEmoji">⚡</div><div class="metric-label">Energy</div><div class="slider-val" id="energyVal">5</div><input type="range" min="1" max="10" value="5" id="energySlider" oninput="updateSlider('energy',this.value)"></div>
+        <div class="metric-card"><div class="metric-emoji" id="painEmoji">🦴</div><div class="metric-label">Back/Nerve Pain</div><div class="slider-val" id="painVal">5</div><input type="range" min="1" max="10" value="5" id="painSlider" oninput="updateSlider('pain',this.value)"></div>
+        <div class="metric-card"><div class="metric-emoji" id="moodEmoji">🧠</div><div class="metric-label">Mental Clarity</div><div class="slider-val" id="moodVal">5</div><input type="range" min="1" max="10" value="5" id="moodSlider" oninput="updateSlider('mood',this.value)"></div>
       </div>
     </div>
-
-    <!-- Biometrics -->
     <div class="section">
       <div class="section-title">Biometrics (enter from Apple Health)</div>
       <div class="card">
         <div class="lab-row">
-          <div class="lab-input-wrap">
-            <div class="lab-input-label">HRV (ms)</div>
-            <input class="lab-input" type="number" id="b_hrv" placeholder="31">
-          </div>
-          <div class="lab-input-wrap">
-            <div class="lab-input-label">Deep Sleep (min)</div>
-            <input class="lab-input" type="number" id="b_deep" placeholder="39">
-          </div>
-          <div class="lab-input-wrap" style="margin-top:8px;">
-            <div class="lab-input-label">Total Sleep (hrs)</div>
-            <input class="lab-input" type="number" step="0.1" id="b_sleep" placeholder="6.7">
-          </div>
-          <div class="lab-input-wrap" style="margin-top:8px;">
-            <div class="lab-input-label">RHR (bpm)</div>
-            <input class="lab-input" type="number" id="b_rhr" placeholder="52">
-          </div>
+          <div class="lab-input-wrap"><div class="lab-input-label">HRV (ms)</div><input class="lab-input" type="number" id="b_hrv" placeholder="31"></div>
+          <div class="lab-input-wrap"><div class="lab-input-label">Deep Sleep (min)</div><input class="lab-input" type="number" id="b_deep" placeholder="39"></div>
+          <div class="lab-input-wrap" style="margin-top:8px;"><div class="lab-input-label">Total Sleep (hrs)</div><input class="lab-input" type="number" step="0.1" id="b_sleep" placeholder="6.7"></div>
+          <div class="lab-input-wrap" style="margin-top:8px;"><div class="lab-input-label">RHR (bpm)</div><input class="lab-input" type="number" id="b_rhr" placeholder="52"></div>
         </div>
       </div>
     </div>
-
-    <!-- Journal -->
     <div class="section">
       <div class="section-title">Daily Journal</div>
       <textarea class="notes-area" id="journalNote" placeholder="Notes, observations, how the protocol felt today…" rows="3"></textarea>
       <button class="save-btn" id="saveBtn" onclick="saveDay()">Save Today's Check-In</button>
     </div>
-
+    <!-- Past Day Editor trigger -->
+    <div class="past-day-btn" onclick="openPastEditor()">
+      <div>
+        <div class="past-day-btn-label">Edit a Past Day</div>
+        <div style="font-size:11px;color:var(--dim);margin-top:2px;">Backfill check-ins you missed</div>
+      </div>
+      <div class="past-day-btn-icon">✏️</div>
+    </div>
     <div style="height:20px;"></div>
   </div>
 
-  <!-- ════════ TRENDS ════════ -->
+  <!-- TRENDS -->
   <div class="page" id="page-trends">
-    <div class="page-header">
-      <div class="page-title">Trends</div>
-      <div class="page-sub mono" id="trendsRange"></div>
-    </div>
-
-    <div class="section">
-      <div class="range-tabs">
-        <div class="range-tab active" onclick="setRange(7,this)">7D</div>
-        <div class="range-tab" onclick="setRange(30,this)">30D</div>
-        <div class="range-tab" onclick="setRange(90,this)">90D</div>
-        <div class="range-tab" onclick="setRange(365,this)">1Y</div>
-      </div>
-    </div>
-
-    <!-- Compliance -->
-    <div class="section">
-      <div class="section-title">Protocol Compliance</div>
-      <div class="stat-row" id="complianceStats"></div>
-      <div class="chart-card">
-        <div class="chart-title"><div class="chart-dot" style="background:var(--accent)"></div>Daily % Complete</div>
-        <div class="chart-wrap"><canvas id="complianceChart"></canvas></div>
-      </div>
-    </div>
-
-    <!-- Subjective -->
-    <div class="section">
-      <div class="section-title">Subjective Metrics</div>
-      <div class="chart-card">
-        <div class="chart-title"><div class="chart-dot" style="background:var(--teal)"></div>Sleep Quality · Energy · Clarity · Pain</div>
-        <div class="chart-wrap"><canvas id="subjectiveChart"></canvas></div>
-      </div>
-    </div>
-
-    <!-- Biometrics -->
-    <div class="section">
-      <div class="section-title">HRV & Deep Sleep</div>
-      <div class="stat-row" id="bioStats"></div>
-      <div class="chart-card">
-        <div class="chart-title"><div class="chart-dot" style="background:var(--green)"></div>HRV (ms)</div>
-        <div class="chart-wrap"><canvas id="hrvChart"></canvas></div>
-      </div>
-      <div class="chart-card">
-        <div class="chart-title"><div class="chart-dot" style="background:var(--purple)"></div>Deep Sleep (min)</div>
-        <div class="chart-wrap"><canvas id="deepChart"></canvas></div>
-      </div>
-    </div>
-
+    <div class="page-header"><div class="page-title">Trends</div><div class="page-sub mono" id="trendsRange"></div></div>
+    <div class="section"><div class="range-tabs"><div class="range-tab active" onclick="setRange(7,this)">7D</div><div class="range-tab" onclick="setRange(30,this)">30D</div><div class="range-tab" onclick="setRange(90,this)">90D</div><div class="range-tab" onclick="setRange(365,this)">1Y</div></div></div>
+    <div class="section"><div class="section-title">Protocol Compliance</div><div class="stat-row" id="complianceStats"></div><div class="chart-card"><div class="chart-title"><div class="chart-dot" style="background:var(--accent)"></div>Daily % Complete</div><div class="chart-wrap"><canvas id="complianceChart"></canvas></div></div></div>
+    <div class="section"><div class="section-title">Subjective Metrics</div><div class="chart-card"><div class="chart-title"><div class="chart-dot" style="background:var(--teal)"></div>Sleep Quality · Energy · Clarity · Pain</div><div class="chart-wrap"><canvas id="subjectiveChart"></canvas></div></div></div>
+    <div class="section"><div class="section-title">HRV & Deep Sleep</div><div class="stat-row" id="bioStats"></div><div class="chart-card"><div class="chart-title"><div class="chart-dot" style="background:var(--green)"></div>HRV (ms)</div><div class="chart-wrap"><canvas id="hrvChart"></canvas></div></div><div class="chart-card"><div class="chart-title"><div class="chart-dot" style="background:var(--purple)"></div>Deep Sleep (min)</div><div class="chart-wrap"><canvas id="deepChart"></canvas></div></div></div>
     <div style="height:20px;"></div>
   </div>
 
-  <!-- ════════ LABS ════════ -->
+  <!-- LABS -->
   <div class="page" id="page-labs">
-    <div class="page-header">
-      <div class="page-title">Lab Results</div>
-      <div class="page-sub mono">Enter results after each blood draw</div>
-    </div>
-
-    <div class="section">
-      <div class="section-title">Log New Results</div>
-      <div class="card">
-        <div class="lab-form" id="labForm">
-          <div class="lab-row">
-            <div class="lab-input-wrap">
-              <div class="lab-input-label">Date</div>
-              <input class="lab-input" type="date" id="lab_date">
-            </div>
-            <div class="lab-input-wrap">
-              <div class="lab-input-label">Total T (ng/dL)</div>
-              <input class="lab-input" type="number" id="lab_testo" placeholder="600">
-            </div>
-          </div>
-          <div class="lab-row">
-            <div class="lab-input-wrap">
-              <div class="lab-input-label">Free T (pg/mL)</div>
-              <input class="lab-input" type="number" id="lab_free_t" placeholder="15">
-            </div>
-            <div class="lab-input-wrap">
-              <div class="lab-input-label">E2 (pg/mL)</div>
-              <input class="lab-input" type="number" id="lab_e2" placeholder="25">
-            </div>
-          </div>
-          <div class="lab-row">
-            <div class="lab-input-wrap">
-              <div class="lab-input-label">Hematocrit (%)</div>
-              <input class="lab-input" type="number" id="lab_hct" placeholder="46">
-            </div>
-            <div class="lab-input-wrap">
-              <div class="lab-input-label">SHBG (nmol/L)</div>
-              <input class="lab-input" type="number" id="lab_shbg" placeholder="35">
-            </div>
-          </div>
-          <div class="lab-row">
-            <div class="lab-input-wrap">
-              <div class="lab-input-label">Vitamin D (ng/mL)</div>
-              <input class="lab-input" type="number" id="lab_vitd" placeholder="55">
-            </div>
-            <div class="lab-input-wrap">
-              <div class="lab-input-label">PSA (ng/mL)</div>
-              <input class="lab-input" type="number" step="0.1" id="lab_psa" placeholder="1.2">
-            </div>
-          </div>
-          <div class="lab-row">
-            <div class="lab-input-wrap">
-              <div class="lab-input-label">CRP-hs (mg/L)</div>
-              <input class="lab-input" type="number" step="0.1" id="lab_crp" placeholder="0.8">
-            </div>
-            <div class="lab-input-wrap">
-              <div class="lab-input-label">HbA1c (%)</div>
-              <input class="lab-input" type="number" step="0.1" id="lab_hba1c" placeholder="5.2">
-            </div>
-          </div>
-          <div class="lab-row">
-            <div class="lab-input-wrap">
-              <div class="lab-input-label">ApoB (mg/dL)</div>
-              <input class="lab-input" type="number" id="lab_apob" placeholder="80">
-            </div>
-            <div class="lab-input-wrap">
-              <div class="lab-input-label">Homocysteine</div>
-              <input class="lab-input" type="number" step="0.1" id="lab_hcy" placeholder="8">
-            </div>
-          </div>
-        </div>
-        <button class="save-btn" onclick="saveLabs()">Save Lab Results</button>
-      </div>
-    </div>
-
-    <div class="section">
-      <div class="section-title">
-        Side-by-Side Comparison
-        <span style="font-size:10px;color:var(--dim)">Latest 2 draws</span>
-      </div>
-      <div class="lab-compare" id="labCompare">
-        <div class="empty"><div class="empty-icon">🔬</div>No labs yet</div>
-      </div>
-    </div>
-
-    <div class="section">
-      <div class="section-title">Lab History</div>
-      <div id="labHistory">
-        <div class="empty"><div class="empty-icon">📋</div>Log your first results above</div>
-      </div>
-    </div>
-
+    <div class="page-header"><div class="page-title">Lab Results</div><div class="page-sub mono">Enter results after each blood draw</div></div>
+    <div class="section"><div class="section-title">Log New Results</div><div class="card"><div class="lab-form" id="labForm">
+      <div class="lab-row"><div class="lab-input-wrap"><div class="lab-input-label">Date</div><input class="lab-input" type="date" id="lab_date"></div><div class="lab-input-wrap"><div class="lab-input-label">Total T (ng/dL)</div><input class="lab-input" type="number" id="lab_testo" placeholder="600"></div></div>
+      <div class="lab-row"><div class="lab-input-wrap"><div class="lab-input-label">Free T (pg/mL)</div><input class="lab-input" type="number" id="lab_free_t" placeholder="15"></div><div class="lab-input-wrap"><div class="lab-input-label">E2 (pg/mL)</div><input class="lab-input" type="number" id="lab_e2" placeholder="25"></div></div>
+      <div class="lab-row"><div class="lab-input-wrap"><div class="lab-input-label">Hematocrit (%)</div><input class="lab-input" type="number" id="lab_hct" placeholder="46"></div><div class="lab-input-wrap"><div class="lab-input-label">SHBG (nmol/L)</div><input class="lab-input" type="number" id="lab_shbg" placeholder="35"></div></div>
+      <div class="lab-row"><div class="lab-input-wrap"><div class="lab-input-label">Vitamin D (ng/mL)</div><input class="lab-input" type="number" id="lab_vitd" placeholder="55"></div><div class="lab-input-wrap"><div class="lab-input-label">PSA (ng/mL)</div><input class="lab-input" type="number" step="0.1" id="lab_psa" placeholder="1.2"></div></div>
+      <div class="lab-row"><div class="lab-input-wrap"><div class="lab-input-label">CRP-hs (mg/L)</div><input class="lab-input" type="number" step="0.1" id="lab_crp" placeholder="0.8"></div><div class="lab-input-wrap"><div class="lab-input-label">HbA1c (%)</div><input class="lab-input" type="number" step="0.1" id="lab_hba1c" placeholder="5.2"></div></div>
+      <div class="lab-row"><div class="lab-input-wrap"><div class="lab-input-label">ApoB (mg/dL)</div><input class="lab-input" type="number" id="lab_apob" placeholder="80"></div><div class="lab-input-wrap"><div class="lab-input-label">Homocysteine</div><input class="lab-input" type="number" step="0.1" id="lab_hcy" placeholder="8"></div></div>
+    </div><button class="save-btn" onclick="saveLabs()">Save Lab Results</button></div></div>
+    <div class="section"><div class="section-title">Side-by-Side Comparison <span style="font-size:10px;color:var(--dim)">Latest 2 draws</span></div><div class="lab-compare" id="labCompare"><div class="empty"><div class="empty-icon">🔬</div>No labs yet</div></div></div>
+    <div class="section"><div class="section-title">Lab History</div><div id="labHistory"><div class="empty"><div class="empty-icon">📋</div>Log your first results above</div></div></div>
     <div style="height:20px;"></div>
   </div>
 
-  <!-- ════════ AI ════════ -->
+  <!-- AI -->
   <div class="page" id="page-ai">
-    <div class="page-header">
-      <div class="page-title">AI Analysis</div>
-      <div class="page-sub mono">Powered by Claude · Your data stays on device</div>
-    </div>
-
-    <div class="ai-hero">
-      <div class="ai-hero-title">Protocol Intelligence</div>
-      <div class="ai-hero-sub">Analyzes your compliance, subjective metrics, biometrics and labs to surface correlations and generate pre-appointment summaries for Dr. Kanaan.</div>
-    </div>
-
-    <div class="ai-key-section">
-      <div class="section-title" style="margin-bottom:8px;">Anthropic API Key</div>
-      <div class="key-input-wrap">
-        <input class="key-input" type="password" id="apiKeyInput" placeholder="sk-ant-…" value="">
-        <button class="key-save-btn" onclick="saveApiKey()">Save</button>
-      </div>
-      <div style="font-size:11px;color:var(--dim);margin-top:6px;">Key stored locally. Never transmitted except to Anthropic's API.</div>
-    </div>
-
+    <div class="page-header"><div class="page-title">AI Analysis</div><div class="page-sub mono">Powered by Claude · Your data stays on device</div></div>
+    <div class="ai-hero"><div class="ai-hero-title">Protocol Intelligence</div><div class="ai-hero-sub">Analyzes your compliance, subjective metrics, biometrics and labs to surface correlations and generate pre-appointment summaries for Dr. Kanaan.</div></div>
+    <div class="ai-key-section"><div class="section-title" style="margin-bottom:8px;">Anthropic API Key</div><div class="key-input-wrap"><input class="key-input" type="password" id="apiKeyInput" placeholder="sk-ant-…"><button class="key-save-btn" onclick="saveApiKey()">Save</button></div><div style="font-size:11px;color:var(--dim);margin-top:6px;">Key stored locally. Never transmitted except to Anthropic's API.</div></div>
     <div class="ai-actions">
-      <div class="ai-action-btn" onclick="runAnalysis('correlations')">
-        <div class="ai-action-icon">🔗</div>
-        <div>
-          <div class="ai-action-title">Find Correlations</div>
-          <div class="ai-action-sub">What's actually moving your HRV, sleep quality and pain scores</div>
-        </div>
-      </div>
-      <div class="ai-action-btn" onclick="runAnalysis('appointment')">
-        <div class="ai-action-icon">🏥</div>
-        <div>
-          <div class="ai-action-title">Pre-Appointment Summary</div>
-          <div class="ai-action-sub">Generate a concise brief for Dr. Kanaan at Peak Healthspan</div>
-        </div>
-      </div>
-      <div class="ai-action-btn" onclick="runAnalysis('weekly')">
-        <div class="ai-action-icon">📊</div>
-        <div>
-          <div class="ai-action-title">Weekly Report</div>
-          <div class="ai-action-sub">Protocol compliance, metric trends and recommendations</div>
-        </div>
-      </div>
-      <div class="ai-action-btn" onclick="runAnalysis('neuropathy')">
-        <div class="ai-action-icon">🦶</div>
-        <div>
-          <div class="ai-action-title">Neuropathy Tracker</div>
-          <div class="ai-action-sub">Trend analysis for L5 nerve symptoms — is the protocol working?</div>
-        </div>
-      </div>
+      <div class="ai-action-btn" onclick="runAnalysis('correlations')"><div class="ai-action-icon">🔗</div><div><div class="ai-action-title">Find Correlations</div><div class="ai-action-sub">What's actually moving your HRV, sleep quality and pain scores</div></div></div>
+      <div class="ai-action-btn" onclick="runAnalysis('appointment')"><div class="ai-action-icon">🏥</div><div><div class="ai-action-title">Pre-Appointment Summary</div><div class="ai-action-sub">Generate a concise brief for Dr. Kanaan at Peak Healthspan</div></div></div>
+      <div class="ai-action-btn" onclick="runAnalysis('weekly')"><div class="ai-action-icon">📊</div><div><div class="ai-action-title">Weekly Report</div><div class="ai-action-sub">Protocol compliance, metric trends and recommendations</div></div></div>
+      <div class="ai-action-btn" onclick="runAnalysis('neuropathy')"><div class="ai-action-icon">🦶</div><div><div class="ai-action-title">Neuropathy Tracker</div><div class="ai-action-sub">Trend analysis for L5 nerve symptoms — is the protocol working?</div></div></div>
     </div>
-
-    <div class="ai-response" id="aiResponse">
-      <div class="ai-response-header">
-        <span>🤖</span> Claude Analysis
+    <div class="ai-response" id="aiResponse"><div class="ai-response-header"><span>🤖</span> Claude Analysis</div><div id="aiBody"></div></div>
+    <div class="section"><div class="section-title">Data Backup</div><div class="card">
+      <div style="font-size:12px;color:var(--mid);margin-bottom:12px;line-height:1.5;">Your data lives in Safari local storage. Export a backup before clearing Safari data or switching phones.</div>
+      <div id="exportStats" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim);margin-bottom:12px;"></div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button class="save-btn" onclick="exportData()" style="background:var(--green);">⬇ Export Backup (JSON)</button>
+        <label class="save-btn" style="background:var(--s2);border:1px solid var(--border2);color:var(--mid);text-align:center;cursor:pointer;">⬆ Import Backup<input type="file" accept=".json" onchange="importData(event)" style="display:none;"></label>
       </div>
-      <div id="aiBody"></div>
-    </div>
-
-    <!-- BACKUP / RESTORE -->
-    <div class="section">
-      <div class="section-title">Data Backup</div>
-      <div class="card">
-        <div style="font-size:12px;color:var(--mid);margin-bottom:12px;line-height:1.5;">
-          Your data lives in Safari local storage. Export a backup before clearing Safari data or switching phones. Import to restore.
-        </div>
-        <div id="exportStats" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim);margin-bottom:12px;"></div>
-        <div style="display:flex;flex-direction:column;gap:8px;">
-          <button class="save-btn" onclick="exportData()" style="background:var(--green);">⬇ Export Backup (JSON)</button>
-          <label class="save-btn" style="background:var(--s2);border:1px solid var(--border2);color:var(--mid);text-align:center;cursor:pointer;">
-            ⬆ Import Backup
-            <input type="file" accept=".json" onchange="importData(event)" style="display:none;">
-          </label>
-        </div>
-        <div id="importStatus" style="margin-top:8px;font-size:12px;color:var(--green);display:none;"></div>
-      </div>
-    </div>
-
+      <div id="importStatus" style="margin-top:8px;font-size:12px;color:var(--green);display:none;"></div>
+    </div></div>
     <div style="height:20px;"></div>
   </div>
 
-  <!-- ════════ TAI CHI ════════ -->
+  <!-- TAI CHI -->
   <div class="page" id="page-taichi">
-    <div class="page-header">
-      <div class="page-title">Tai Chi Walking</div>
-      <div class="page-sub mono">Fasted morning · L5 nerve & core protocol</div>
-    </div>
-
-    <!-- Hero -->
+    <div class="page-header"><div class="page-title">Tai Chi Walking</div><div class="page-sub mono">Fasted morning · L5 nerve & core protocol</div></div>
     <div class="today-hero" style="margin:16px 18px 0;">
       <div class="hero-row">
-        <div>
-          <div class="hero-pct" id="tcWeekPct" style="font-size:28px;">Week 1</div>
-          <div class="hero-label" id="tcWeekLabel">Foundation — Root & Shift</div>
-        </div>
-        <div style="text-align:right;">
-          <div style="font-size:28px;font-weight:800;color:var(--teal);" id="tcStreakNum">0</div>
-          <div style="font-size:12px;color:var(--mid);">day streak</div>
-        </div>
+        <div><div class="hero-pct" id="tcWeekPct" style="font-size:28px;">Week 1</div><div class="hero-label" id="tcWeekLabel">Foundation — Root & Shift</div></div>
+        <div style="text-align:right;"><div style="font-size:28px;font-weight:800;color:var(--teal);" id="tcStreakNum">0</div><div style="font-size:12px;color:var(--mid);">day streak</div></div>
       </div>
-      <div class="hero-bar" style="margin-top:12px;">
-        <div class="hero-bar-fill" id="tcProgressBar" style="background:linear-gradient(90deg,var(--teal),var(--purple));"></div>
-      </div>
+      <div class="hero-bar" style="margin-top:12px;"><div class="hero-bar-fill" id="tcProgressBar" style="background:linear-gradient(90deg,var(--teal),var(--purple));"></div></div>
       <div style="font-size:11px;color:var(--mid);margin-top:6px;" id="tcProgressLabel">0 of 28 sessions complete</div>
     </div>
-
-    <!-- Week selector -->
-    <div class="section">
-      <div class="range-tabs" id="tcWeekTabs">
-        <div class="range-tab active" onclick="tcSetWeek(1,this)">Wk 1</div>
-        <div class="range-tab" onclick="tcSetWeek(2,this)">Wk 2</div>
-        <div class="range-tab" onclick="tcSetWeek(3,this)">Wk 3</div>
-        <div class="range-tab" onclick="tcSetWeek(4,this)">Wk 4</div>
-      </div>
-    </div>
-
-    <!-- Week content -->
+    <div class="section"><div class="range-tabs" id="tcWeekTabs"><div class="range-tab active" onclick="tcSetWeek(1,this)">Wk 1</div><div class="range-tab" onclick="tcSetWeek(2,this)">Wk 2</div><div class="range-tab" onclick="tcSetWeek(3,this)">Wk 3</div><div class="range-tab" onclick="tcSetWeek(4,this)">Wk 4</div></div></div>
     <div id="tcWeekContent"></div>
-
-    <!-- Today's session -->
-    <div class="section">
-      <div class="section-title">Log Today's Session</div>
-      <div class="card">
-        <div style="display:flex;flex-direction:column;gap:10px;">
-          <div class="lab-row">
-            <div class="lab-input-wrap">
-              <div class="lab-input-label">Duration (min)</div>
-              <input class="lab-input" type="number" id="tc_duration" placeholder="8">
-            </div>
-            <div class="lab-input-wrap">
-              <div class="lab-input-label">Right Foot Sensation</div>
-              <select class="lab-input" id="tc_foot" style="cursor:pointer;">
-                <option value="">— select —</option>
-                <option value="normal">Normal</option>
-                <option value="tingle">Tingling</option>
-                <option value="numb">Numb</option>
-                <option value="pain">Pain</option>
-                <option value="improved">Improved vs yesterday</option>
-              </select>
-            </div>
-          </div>
-          <div class="lab-input-wrap">
-            <div class="lab-input-label">Balance Quality (1–10)</div>
-            <div style="display:flex;align-items:center;gap:12px;">
-              <input type="range" min="1" max="10" value="5" id="tc_balance" oninput="document.getElementById('tc_balance_val').textContent=this.value" style="flex:1;">
-              <span id="tc_balance_val" style="font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:800;color:var(--teal);width:20px;">5</span>
-            </div>
-          </div>
-          <div class="lab-input-wrap">
-            <div class="lab-input-label">Notes</div>
-            <textarea class="notes-area" id="tc_note" placeholder="How did it feel? Any L5 symptoms? Core engagement?" rows="2"></textarea>
-          </div>
+    <div class="section"><div class="section-title">Log Today's Session</div><div class="card">
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="lab-row">
+          <div class="lab-input-wrap"><div class="lab-input-label">Duration (min)</div><input class="lab-input" type="number" id="tc_duration" placeholder="8"></div>
+          <div class="lab-input-wrap"><div class="lab-input-label">Right Foot Sensation</div><select class="lab-input" id="tc_foot" style="cursor:pointer;"><option value="">— select —</option><option value="normal">Normal</option><option value="tingle">Tingling</option><option value="numb">Numb</option><option value="pain">Pain</option><option value="improved">Improved vs yesterday</option></select></div>
         </div>
-        <button class="save-btn" onclick="saveTcSession()" style="margin-top:10px;background:var(--teal);color:#000;">Log Session ✓</button>
+        <div class="lab-input-wrap"><div class="lab-input-label">Balance Quality (1–10)</div><div style="display:flex;align-items:center;gap:12px;"><input type="range" min="1" max="10" value="5" id="tc_balance" oninput="document.getElementById('tc_balance_val').textContent=this.value" style="flex:1;"><span id="tc_balance_val" style="font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:800;color:var(--teal);width:20px;">5</span></div></div>
+        <div class="lab-input-wrap"><div class="lab-input-label">Notes</div><textarea class="notes-area" id="tc_note" placeholder="How did it feel? Any L5 symptoms? Core engagement?" rows="2"></textarea></div>
       </div>
-    </div>
-
-    <!-- Session history -->
-    <div class="section">
-      <div class="section-title">Session History</div>
-      <div id="tcHistory"></div>
-    </div>
-
+      <button class="save-btn" onclick="saveTcSession()" style="margin-top:10px;background:var(--teal);color:#000;">Log Session ✓</button>
+    </div></div>
+    <div class="section"><div class="section-title">Session History</div><div id="tcHistory"></div></div>
     <div style="height:20px;"></div>
   </div>
 
 </div><!-- /pages -->
 
-<!-- NAV -->
-<nav class="nav">
-  <button class="nav-btn active" onclick="goTo('today',this)">
-    <div class="nav-icon">◎</div>
-    <div class="nav-label">Today</div>
-  </button>
-  <button class="nav-btn" onclick="goTo('trends',this)">
-    <div class="nav-icon">↗</div>
-    <div class="nav-label">Trends</div>
-  </button>
-  <button class="nav-btn" onclick="goTo('labs',this)">
-    <div class="nav-icon">⬡</div>
-    <div class="nav-label">Labs</div>
-  </button>
-  <button class="nav-btn" onclick="goTo('ai',this)">
-    <div class="nav-icon">✦</div>
-    <div class="nav-label">AI</div>
-  </button>
-  <button class="nav-btn" onclick="goTo('taichi',this)">
-    <div class="nav-icon">☯</div>
-    <div class="nav-label">Tai Chi</div>
-  </button>
-</nav>
+<!-- PAST DAY EDITOR MODAL -->
+<div class="modal-overlay" id="pastModalOverlay" onclick="closePastEditor()"></div>
+<div class="modal-sheet" id="pastModalSheet">
+  <div class="modal-handle"></div>
+  <div class="modal-header">
+    <div class="modal-title">Edit Past Day</div>
+    <button class="modal-close" onclick="closePastEditor()">✕</button>
+  </div>
+  <div class="modal-body">
+    <div class="lab-input-wrap" style="margin-bottom:14px;">
+      <div class="lab-input-label">Select Date</div>
+      <input class="lab-input" type="date" id="pastDate" onchange="loadPastDay(this.value)">
+    </div>
+    <div id="pastEditorContent" style="display:none;">
+      <!-- Location -->
+      <div style="margin-bottom:12px;">
+        <div class="lab-input-label" style="margin-bottom:6px;">Location</div>
+        <div class="loc-toggle">
+          <button class="loc-btn active-valley" id="pastLocValley" onclick="setPastLocation('valley')">📍 Valley<span style="font-size:10px;font-weight:400;display:block;margin-top:1px;">4,800'</span></button>
+          <button class="loc-btn" id="pastLocMountain" onclick="setPastLocation('mountain')">⛰️ Mountain<span style="font-size:10px;font-weight:400;display:block;margin-top:1px;">8,200'–10,500'</span></button>
+          <button class="loc-btn" id="pastLocTravel" onclick="setPastLocation('travel')">✈️ Travel<span style="font-size:10px;font-weight:400;display:block;margin-top:1px;">Low elevation</span></button>
+        </div>
+      </div>
+      <!-- Compliance -->
+      <div class="lab-input-wrap" style="margin-bottom:12px;">
+        <div class="lab-input-label">Protocol Compliance (%)</div>
+        <input class="lab-input" type="number" id="pastCompliance" min="0" max="100" placeholder="e.g. 85">
+      </div>
+      <!-- Sliders -->
+      <div class="metric-grid" style="margin-bottom:12px;">
+        <div class="metric-card"><div class="metric-emoji" id="pastSleepEmoji">😴</div><div class="metric-label">Sleep Quality</div><div class="slider-val" id="pastSleepVal">5</div><input type="range" min="1" max="10" value="5" id="pastSleepSlider" oninput="updatePastSlider('sleep',this.value)"></div>
+        <div class="metric-card"><div class="metric-emoji" id="pastEnergyEmoji">⚡</div><div class="metric-label">Energy</div><div class="slider-val" id="pastEnergyVal">5</div><input type="range" min="1" max="10" value="5" id="pastEnergySlider" oninput="updatePastSlider('energy',this.value)"></div>
+        <div class="metric-card"><div class="metric-emoji" id="pastPainEmoji">🦴</div><div class="metric-label">Back/Nerve Pain</div><div class="slider-val" id="pastPainVal">5</div><input type="range" min="1" max="10" value="5" id="pastPainSlider" oninput="updatePastSlider('pain',this.value)"></div>
+        <div class="metric-card"><div class="metric-emoji" id="pastMoodEmoji">🧠</div><div class="metric-label">Mental Clarity</div><div class="slider-val" id="pastMoodVal">5</div><input type="range" min="1" max="10" value="5" id="pastMoodSlider" oninput="updatePastSlider('mood',this.value)"></div>
+      </div>
+      <!-- Biometrics -->
+      <div class="lab-input-label" style="margin-bottom:6px;">Biometrics</div>
+      <div class="lab-row" style="margin-bottom:8px;">
+        <div class="lab-input-wrap"><div class="lab-input-label">HRV (ms)</div><input class="lab-input" type="number" id="past_hrv" placeholder="31"></div>
+        <div class="lab-input-wrap"><div class="lab-input-label">Deep Sleep (min)</div><input class="lab-input" type="number" id="past_deep" placeholder="39"></div>
+      </div>
+      <div class="lab-row" style="margin-bottom:12px;">
+        <div class="lab-input-wrap"><div class="lab-input-label">Total Sleep (hrs)</div><input class="lab-input" type="number" step="0.1" id="past_sleep" placeholder="6.7"></div>
+        <div class="lab-input-wrap"><div class="lab-input-label">RHR (bpm)</div><input class="lab-input" type="number" id="past_rhr" placeholder="52"></div>
+      </div>
+      <!-- Journal -->
+      <div class="lab-input-label" style="margin-bottom:6px;">Journal Note</div>
+      <textarea class="notes-area" id="pastNote" placeholder="Notes for this day…" rows="3" style="margin-bottom:12px;"></textarea>
+      <button class="save-btn" id="pastSaveBtn" onclick="savePastDay()">Save Past Day</button>
+      <div id="pastSaveStatus" style="font-size:12px;color:var(--green);text-align:center;margin-top:8px;display:none;">✓ Saved</div>
+    </div>
+    <div id="pastEditorEmpty" style="text-align:center;color:var(--dim);font-size:13px;padding:20px 0;">Select a date above to begin editing</div>
+  </div>
+</div>
 
+<nav class="nav">
+  <button class="nav-btn active" onclick="goTo('today',this)"><div class="nav-icon">◎</div><div class="nav-label">Today</div></button>
+  <button class="nav-btn" onclick="goTo('trends',this)"><div class="nav-icon">↗</div><div class="nav-label">Trends</div></button>
+  <button class="nav-btn" onclick="goTo('labs',this)"><div class="nav-icon">⬡</div><div class="nav-label">Labs</div></button>
+  <button class="nav-btn" onclick="goTo('ai',this)"><div class="nav-icon">✦</div><div class="nav-label">AI</div></button>
+  <button class="nav-btn" onclick="goTo('taichi',this)"><div class="nav-icon">☯</div><div class="nav-label">Tai Chi</div></button>
+</nav>
 <div class="toast" id="toast"></div>
 
 <script>
 // ══════════════════════════════
-// DATA
+// FREQUENCY SYSTEM
+// ══════════════════════════════
+// freq field on items:
+//   undefined / 'daily' → every day
+//   'mwf'               → Mon(1) Wed(3) Fri(5)
+//   '1xwk'              → Saturday(6) — TRT injection day
+
+const FREQ_DAYS = {
+  mwf:  [1, 3, 5],
+  '1xwk': [2],     // Tuesday — Testosterone injection day
+};
+
+function scheduledToday(item) {
+  if (!item.freq || item.freq === 'daily') return true;
+  const dow = new Date().getDay();
+  const allowed = FREQ_DAYS[item.freq];
+  return allowed ? allowed.includes(dow) : true;
+}
+
+function freqLabel(freq) {
+  const map = { mwf: 'Mon · Wed · Fri', '1xwk': 'Once / week (Tue)' };
+  return map[freq] || freq;
+}
+
+// ══════════════════════════════
+// PROTOCOL DATA
 // ══════════════════════════════
 const BLOCKS = [
   { id:'morning', time:'Wake → 2:30 PM', title:'Fasted Morning', theme:'t-blue', color:'#4f8eff', activeH:[5,14],
     items:[
-      {id:'m1',name:'Methylene Blue',dose:'10mg',form:'Oral liquid',note:'Daily. Mitochondrial Complex I/IV support.',tags:['daily']},
-      {id:'m2',name:'NAD+',dose:'50mg SubQ',form:'Injection',note:'Mon/Wed/Fri only. Mitochondrial energy & DNA repair.',tags:['3x/wk']},
-      {id:'m3',name:'Ketone IQ',dose:'1 shot',form:'Ready-to-drink',note:'Active days: pair with Frog Fuel 45 min pre-activity.',tags:['daily']},
+      {id:'m1',name:'Methylene Blue',dose:'10mg',form:'Oral liquid',note:'Daily. Mitochondrial Complex I/IV support. ⚠️ MAO-A inhibitor — disclose morning THC overlap to Dr. Kanaan.',tags:['daily']},
+      // NAD+: Mon / Wed / Fri only
+      {id:'m2',name:'NAD+',dose:'50mg SubQ',form:'Injection',note:'Mon/Wed/Fri only. Fasted state maximizes sirtuin activation.',tags:['3x/wk'],freq:'mwf'},
+      {id:'m3',name:'Alpha Lipoic Acid',dose:'600mg',form:'Oral capsule',note:'Fasted AM is optimal — food reduces absorption ~40% (Gleiter 1996). L5 nerve neuropathy. ALADIN/SYDNEY trials: clinical dose.',tags:['daily']},
+      {id:'m4',name:'Ketone IQ',dose:'1 shot',form:'Ready-to-drink',note:'REST DAYS: take here fasted AM. ACTIVE DAYS: shift to 45 min pre-activity with Frog Fuel. BHB most effective when endogenous ketones already elevated.',tags:['daily']},
     ]},
   { id:'afternoon', time:'3:00 PM', title:'Eating Window Opens', theme:'t-green', color:'#27d488', activeH:[15,17],
     items:[
-      {id:'a1',name:'Frog Fuel',dose:'1 packet',form:'Ready-to-drink',note:'Active days: 45 min pre-activity. Collagen + citrulline.',tags:['active']},
-      {id:'a2',name:'Vitamin C',dose:'100–200mg',form:'Oral',note:'Active days: take with Frog Fuel for collagen synthesis.',tags:['active']},
-      {id:'a3',name:'ApexLabs Muscle Defense',dose:'1–2 scoops',form:'Powder',note:'DAILY — post-activity or 5–6 PM on rest days.',tags:['daily']},
-      {id:'a4',name:'Complete Protein',dose:'30–40g',form:'Food/shake',note:'Pair with ApexLabs. Meat, eggs, cottage cheese, Greek yogurt.',tags:['daily']},
-      {id:'a5',name:'Cannabis',dose:'CBD-dominant',form:'Before 6 PM ONLY',note:'⚠️ NOT pre-sleep. Afternoon/post-activity window only.',tags:['active']},
+      {id:'a1',name:'Frog Fuel',dose:'1 packet',form:'Ready-to-drink',note:'Active days: 45–60 min pre-activity. Collagen + citrulline. 60 min ideal for citrulline vasodilation peak.',tags:['active']},
+      {id:'a2',name:'Vitamin C',dose:'100–200mg',form:'Oral',note:'Active days: take with Frog Fuel. ~2x collagen synthesis vs collagen alone (Shaw et al. 2017). Do not skip on active days.',tags:['active']},
+      {id:'a3',name:'ApexLabs Muscle Defense',dose:'1–2 scoops',form:'Powder',note:'ALL ACTIVE DAYS post-activity (ski AND bike) at 3 PM. Rest days: 5–6 PM with meal. 2 scoops on hard days. HMB + Leucine + Velositol.',tags:['daily']},
+      {id:'a4',name:'Complete Protein',dose:'40–50g',form:'Food/shake',note:'ACTIVE DAYS: upgrade snack — current nuts/yogurt delivers only ~15–25g. Add protein shake or cottage cheese to hit 40g (Witard et al. 2014).',tags:['daily']},
+      {id:'a5',name:'Creatine',dose:'3–5g',form:'Powder',note:'ACTIVE DAYS: take here with protein — post-exercise + protein timing is superior (Antonio & Ciccone 2013). REST DAYS: take with main meal. START NOW.',tags:['daily','new']},
+      {id:'a6',name:'Cannabis',dose:'Afternoon only',form:'Pre-6 PM ONLY',note:'⚠️ Afternoon use OK. NOT within 3h of sleep — suppresses REM + deep sleep. Morning ski use + Methylene Blue: disclose MAO-A overlap to Dr. Kanaan. Daily THC reduces HRV independent of timing.',tags:['daily']},
+      // Testosterone: once weekly, Tuesday
+      {id:'a7',name:'Testosterone',dose:'50mg IM',form:'Injection',note:'Once weekly — Tuesdays. TRT protocol. Monitor: hematocrit, PSA, E2, SHBG quarterly.',tags:['1x/wk'],freq:'1xwk'},
     ]},
   { id:'meal', time:'5–6 PM', title:'Main Meal', theme:'t-purple', color:'#9b6dff', activeH:[17,20],
     items:[
-      {id:'me1',name:'Fatty15 (C15:0)',dose:'100mg',form:'Capsule w/ food',note:'With dietary fat. Mitochondrial membrane integrity.',tags:['daily']},
-      {id:'me2',name:'Omega-3 EPA/DHA',dose:'2–3g',form:'Softgel w/ food',note:'Cardiovascular, neurological, anti-inflammatory.',tags:['daily','new']},
-      {id:'me3',name:'Vitamin D3 + K2',dose:'Per labs',form:'Softgel w/ food',note:'Target 50–80 ng/mL serum.',tags:['daily','new']},
-      {id:'me4',name:'Creatine',dose:'3–5g',form:'Powder w/ food',note:'Muscle, cognition, NAD+ synergy.',tags:['daily','new']},
-      {id:'me5',name:'Alpha Lipoic Acid',dose:'600mg',form:'Capsule w/ food',note:'L5 nerve support. Clinical dose.',tags:['daily','new']},
+      {id:'me1',name:'Fatty15 (C15:0)',dose:'100mg',form:'Capsule w/ food',note:'Take with dietary fat — fatty acid requires micellar incorporation for absorption.',tags:['daily']},
+      {id:'me2',name:'Omega-3 EPA/DHA',dose:'2–3g',form:'Softgel w/ food',note:'⭐ START NOW — highest priority addition. Cardiovascular, L5 nerve support, anti-inflammatory. Fat-soluble: main meal maximizes bioavailability (Dyerberg et al. 2010).',tags:['daily','new']},
+      {id:'me3',name:'Vitamin D3 + K2',dose:'Per labs',form:'Softgel w/ food',note:'Fat-soluble — main meal correct. Pending bloodwork: ApexLabs already contains D3. Target 50–80 ng/mL. K2 (MK-7) directs calcium to bone.',tags:['daily']},
     ]},
   { id:'presleep', time:'9–9:30 PM', title:'Pre-Sleep', theme:'t-teal', color:'#1de9b6', activeH:[21,24],
     items:[
-      {id:'ps1',name:'Magnesium Glycinate',dose:'400mg',form:'Capsule',note:'30–60 min pre-lights-out. Deep sleep + parasympathetic tone.',tags:['daily','new']},
+      {id:'ps1',name:'Magnesium Glycinate',dose:'400mg',form:'Capsule — standalone',note:'Standalone only — nothing else at this hour. GABA-A activation, deep sleep architecture, parasympathetic tone. Pre-sleep timing is optimal (Abbasi et al. 2012).',tags:['daily']},
     ]},
 ];
 
-const ALL_ITEMS = BLOCKS.flatMap(b=>b.items);
-const TOTAL = ALL_ITEMS.length;
+// Today's schedulable items (used for compliance %)
+const TODAYS_ITEMS = () => BLOCKS.flatMap(b => b.items.filter(i => scheduledToday(i)));
 
-// ── STORAGE HELPERS ──
+// ── STORAGE ──
 function todayKey(){const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 function load(k,def=null){try{const r=localStorage.getItem(k);return r?JSON.parse(r):def;}catch(e){return def;}}
 
-// ── STATE ──
 let checked = load('chk_'+todayKey(),{});
 let days = load('days_v2',[]);
 let labs = load('labs_v1',[]);
 let trendRange = 7;
 let charts = {};
+let todayLocation = 'valley'; // 'valley' or 'mountain'
+
+function setLocation(loc) {
+  todayLocation = loc;
+  document.getElementById('locValley').className = 'loc-btn' + (loc==='valley' ? ' active-valley' : '');
+  document.getElementById('locMountain').className = 'loc-btn' + (loc==='mountain' ? ' active-mountain' : '');
+  document.getElementById('locTravel').className = 'loc-btn' + (loc==='travel' ? ' active-travel' : '');
+}
 
 // ══════════════════════════════
 // NAV
 // ══════════════════════════════
-function goTo(id, btn){
+function goTo(id,btn){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
   document.getElementById('page-'+id).classList.add('active');
@@ -877,11 +521,11 @@ function goTo(id, btn){
 // ══════════════════════════════
 function initToday(){
   const d=new Date();
-  const days2=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-  const m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  document.getElementById('todayTitle').textContent = days2[d.getDay()];
-  document.getElementById('todayDate').textContent = `${m[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
-  document.getElementById('lab_date').value = todayKey();
+  const dayNames=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  document.getElementById('todayTitle').textContent=dayNames[d.getDay()];
+  document.getElementById('todayDate').textContent=`${months[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+  document.getElementById('lab_date').value=todayKey();
   renderBlocks();
   updateProgress();
   updateTime();
@@ -893,31 +537,32 @@ function updateTime(){
   const d=new Date(),h=d.getHours(),m=d.getMinutes();
   const ap=h>=12?'PM':'AM',h12=h%12||12;
   document.getElementById('nowTime').textContent=`${h12}:${String(m).padStart(2,'0')} ${ap}`;
-  let lbl='',col=getComputedStyle(document.documentElement).getPropertyValue('--accent');
+  let lbl='',col='var(--accent)';
   for(const b of BLOCKS){if(h>=b.activeH[0]&&h<b.activeH[1]){lbl=b.title;col=b.color;break;}}
-  if(!lbl){if(h>=20&&h<21){lbl='Food Cutoff';col='var(--red)';}else{lbl='Rest';col='var(--teal)';}}
+  if(!lbl){lbl=h>=20&&h<21?'Food Cutoff':'Rest';col=h>=20&&h<21?'var(--red)':'var(--teal)';}
   const chip=document.getElementById('activeBlockChip');
-  chip.textContent=lbl; chip.style.color=col;
+  chip.textContent=lbl;chip.style.color=col;
 }
 
 function renderBlocks(){
   const c=document.getElementById('blocksContainer');
   c.innerHTML='';
   BLOCKS.forEach(b=>{
-    const done=b.items.filter(i=>checked[i.id]).length;
+    const scheduled=b.items.filter(i=>scheduledToday(i));
+    const done=scheduled.filter(i=>checked[i.id]).length;
     const wrap=document.createElement('div');
     wrap.className='block-wrap';
     wrap.innerHTML=`
       <div class="block-hdr ${b.theme}" onclick="toggleBlock('items-${b.id}',this)">
         <div class="block-pill">${b.time}</div>
         <div class="block-name">${b.title}</div>
-        <div class="block-count" id="bc-${b.id}">${done}/${b.items.length}</div>
+        <div class="block-count" id="bc-${b.id}">${done}/${scheduled.length}</div>
         <div class="block-chevron open">›</div>
       </div>
       <div class="items-list" id="items-${b.id}"></div>`;
     c.appendChild(wrap);
     const list=wrap.querySelector(`#items-${b.id}`);
-    b.items.forEach(item=>{list.appendChild(mkItem(item,b.color,b.theme));});
+    b.items.forEach(item=>list.appendChild(mkItem(item,b.color,b.theme)));
   });
 }
 
@@ -930,12 +575,35 @@ function toggleBlock(id,hdr){
 }
 
 function mkItem(item,color,theme){
+  const isToday=scheduledToday(item);
   const div=document.createElement('div');
+
+  if(!isToday){
+    // Dimmed, non-interactive "not scheduled today" row
+    div.className=`item ${theme} not-today`;
+    div.innerHTML=`
+      <div class="ichk" style="border-style:dashed;">
+        <svg width="11" height="9" viewBox="0 0 11 9" fill="none">
+          <path d="M1 4.5L4 7.5L10 1" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="ibody">
+        <div class="irow">
+          <div class="iname">${item.name}</div>
+          <div class="idose">${item.dose}</div>
+          <span class="freq-badge">${freqLabel(item.freq)}</span>
+        </div>
+        <div class="inote">${item.form} · ${item.note}</div>
+      </div>`;
+    return div;
+  }
+
+  // Normal interactive row
   div.className=`item ${theme}`+(checked[item.id]?' done':'');
   div.id='item-'+item.id;
   const tags=(item.tags||[]).map(t=>{
-    const cls=t==='active'?'tag-active':t==='new'?'tag-new':t==='3x/wk'?'tag-3xwk':'tag-daily';
-    const lbl=t==='active'?'⚡Active':t==='new'?'✦New':t==='3x/wk'?'3×/wk':'Daily';
+    const cls=t==='active'?'tag-active':t==='new'?'tag-new':t==='3x/wk'?'tag-3xwk':t==='1x/wk'?'tag-1xwk':'tag-daily';
+    const lbl=t==='active'?'⚡Active':t==='new'?'✦New':t==='3x/wk'?'3×/wk':t==='1x/wk'?'1×/wk':'Daily';
     return`<span class="itag ${cls}">${lbl}</span>`;
   }).join('');
   div.innerHTML=`
@@ -945,14 +613,10 @@ function mkItem(item,color,theme){
       </svg>
     </div>
     <div class="ibody">
-      <div class="irow">
-        <div class="iname">${item.name}</div>
-        <div class="idose">${item.dose}</div>
-        ${tags}
-      </div>
+      <div class="irow"><div class="iname">${item.name}</div><div class="idose">${item.dose}</div>${tags}</div>
       <div class="inote">${item.form} · ${item.note}</div>
     </div>`;
-  div.addEventListener('click',()=>toggleItem(item.id,div,item,b=>b.items===item));
+  div.addEventListener('click',()=>toggleItem(item.id,div));
   return div;
 }
 
@@ -961,25 +625,27 @@ function toggleItem(id,el){
   store('chk_'+todayKey(),checked);
   el.classList.toggle('done',checked[id]);
   updateProgress();
-  // update block count
   for(const b of BLOCKS){
     if(b.items.find(i=>i.id===id)){
-      const done=b.items.filter(i=>checked[i.id]).length;
+      const scheduled=b.items.filter(i=>scheduledToday(i));
+      const done=scheduled.filter(i=>checked[i.id]).length;
       const bc=document.getElementById('bc-'+b.id);
-      if(bc)bc.textContent=`${done}/${b.items.length}`;
+      if(bc) bc.textContent=`${done}/${scheduled.length}`;
       break;
     }
   }
 }
 
 function updateProgress(){
-  const done=ALL_ITEMS.filter(i=>checked[i.id]).length;
-  const pct=TOTAL?Math.round(done/TOTAL*100):0;
+  const todaysItems=TODAYS_ITEMS();
+  const total=todaysItems.length;
+  const done=todaysItems.filter(i=>checked[i.id]).length;
+  const pct=total?Math.round(done/total*100):0;
   document.getElementById('heroPct').textContent=pct+'%';
   document.getElementById('heroBar').style.width=pct+'%';
   document.getElementById('ringNum').textContent=done;
-  document.getElementById('ringDen').textContent='/ '+TOTAL;
-  drawRing(done,TOTAL);
+  document.getElementById('ringDen').textContent='/ '+total;
+  drawRing(done,total);
 }
 
 function drawRing(done,total){
@@ -987,8 +653,7 @@ function drawRing(done,total){
   const ctx=canvas.getContext('2d');
   const cx=32,cy=32,r=26,lw=5;
   ctx.clearRect(0,0,64,64);
-  ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);
-  ctx.strokeStyle='#1e2535';ctx.lineWidth=lw;ctx.stroke();
+  ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.strokeStyle='#1e2535';ctx.lineWidth=lw;ctx.stroke();
   if(done>0){
     const end=-Math.PI/2+2*Math.PI*(done/total);
     const g=ctx.createLinearGradient(0,0,64,64);
@@ -998,7 +663,6 @@ function drawRing(done,total){
   }
 }
 
-// ── SLIDERS ──
 const EMOJIS={
   sleep:['😫','😴','😴','😐','😐','🙂','🙂','😊','😊','🌟','⭐'],
   energy:['💀','😩','😩','😐','😐','⚡','⚡','🔥','🔥','🚀','🚀'],
@@ -1010,35 +674,29 @@ function updateSlider(metric,val){
   document.getElementById(metric+'Emoji').textContent=EMOJIS[metric][val]||'·';
 }
 
-// ── LOAD TODAY STATE ──
 function loadTodayState(){
-  const key='day_'+todayKey();
-  const d=load(key,null);
+  const d=load('day_'+todayKey(),null);
   if(!d) return;
   ['sleep','energy','pain','mood'].forEach(m=>{
-    if(d[m]!==undefined){
-      document.getElementById(m+'Slider').value=d[m];
-      updateSlider(m,d[m]);
-    }
+    if(d[m]!==undefined){document.getElementById(m+'Slider').value=d[m];updateSlider(m,d[m]);}
   });
   ['hrv','deep','sleep2','rhr'].forEach((f,i)=>{
     const id='b_'+['hrv','deep','sleep','rhr'][i];
     if(d['bio_'+f]!==undefined) document.getElementById(id).value=d['bio_'+f];
   });
   if(d.note) document.getElementById('journalNote').value=d.note;
-  if(d.saved){
-    const t=new Date(d.saved);
-    document.getElementById('lastLogTime').textContent=`Saved ${t.getHours()}:${String(t.getMinutes()).padStart(2,'0')}`;
-  }
+  if(d.location) setLocation(d.location);
+  if(d.saved){const t=new Date(d.saved);document.getElementById('lastLogTime').textContent=`Saved ${t.getHours()}:${String(t.getMinutes()).padStart(2,'0')}`;}
 }
 
-// ── SAVE DAY ──
 function saveDay(){
   const btn=document.getElementById('saveBtn');
-  const pct=Math.round(ALL_ITEMS.filter(i=>checked[i.id]).length/TOTAL*100);
+  const todaysItems=TODAYS_ITEMS();
+  const total=todaysItems.length;
+  const pct=total?Math.round(todaysItems.filter(i=>checked[i.id]).length/total*100):0;
   const entry={
-    date:todayKey(),
-    compliance:pct,
+    date:todayKey(),compliance:pct,
+    location:todayLocation,
     sleep:+document.getElementById('sleepSlider').value,
     energy:+document.getElementById('energySlider').value,
     pain:+document.getElementById('painSlider').value,
@@ -1050,7 +708,6 @@ function saveDay(){
     note:document.getElementById('journalNote').value,
     saved:new Date().toISOString(),
   };
-  // update days array
   store('day_'+todayKey(),entry);
   const allDays=load('days_v2',[]);
   const idx=allDays.findIndex(d=>d.date===todayKey());
@@ -1058,10 +715,9 @@ function saveDay(){
   allDays.sort((a,b)=>a.date.localeCompare(b.date));
   store('days_v2',allDays);
   days=allDays;
-
   btn.textContent='✓ Saved';btn.classList.add('saving');
-  document.getElementById('lastLogTime').textContent=`Just now`;
-  setTimeout(()=>{btn.textContent='Save Today\'s Check-In';btn.classList.remove('saving');},2000);
+  document.getElementById('lastLogTime').textContent='Just now';
+  setTimeout(()=>{btn.textContent="Save Today's Check-In";btn.classList.remove('saving');},2000);
   showToast('Check-in saved ✓');
 }
 
@@ -1078,22 +734,17 @@ function setRange(n,el){
 function getRecentDays(){
   const allDays=load('days_v2',[]);
   const cutoff=new Date();cutoff.setDate(cutoff.getDate()-trendRange);
-  const cutStr=cutoff.toISOString().slice(0,10);
-  return allDays.filter(d=>d.date>=cutStr);
+  return allDays.filter(d=>d.date>=cutoff.toISOString().slice(0,10));
 }
 
 function renderTrends(){
   const data=getRecentDays();
-  const r=trendRange;
-  document.getElementById('trendsRange').textContent=`Last ${r} days · ${data.length} entries`;
-
+  document.getElementById('trendsRange').textContent=`Last ${trendRange} days · ${data.length} entries`;
   const labels=data.map(d=>d.date.slice(5));
-  const ChartDefaults={responsive:true,maintainAspectRatio:false,
+  const CD={responsive:true,maintainAspectRatio:false,
     plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false}},
     scales:{x:{grid:{color:'#1e2535'},ticks:{color:'#3d4a62',font:{size:9,family:'JetBrains Mono'}}},
             y:{grid:{color:'#1e2535'},ticks:{color:'#3d4a62',font:{size:9,family:'JetBrains Mono'}}}}};
-
-  // compliance stats
   const comp=data.map(d=>d.compliance||0);
   const avgComp=comp.length?Math.round(comp.reduce((a,b)=>a+b,0)/comp.length):0;
   const maxComp=comp.length?Math.max(...comp):0;
@@ -1102,67 +753,36 @@ function renderTrends(){
     <div class="stat-box"><div class="stat-val" style="color:var(--accent)">${avgComp}%</div><div class="stat-lbl">Avg</div></div>
     <div class="stat-box"><div class="stat-val" style="color:var(--green)">${maxComp}%</div><div class="stat-lbl">Best</div></div>
     <div class="stat-box"><div class="stat-val" style="color:var(--yellow)">${streak}</div><div class="stat-lbl">Streak</div></div>`;
-
-  mkLine('complianceChart',labels,[{data:comp,color:'#4f8eff'}],ChartDefaults,{y:{min:0,max:100}});
-
-  // subjective
+  mkLine('complianceChart',labels,[{data:comp,color:'#4f8eff'}],CD,{y:{min:0,max:100}});
   mkLine('subjectiveChart',labels,[
     {data:data.map(d=>d.sleep),color:'#22d3ee',label:'Sleep'},
     {data:data.map(d=>d.energy),color:'#27d488',label:'Energy'},
     {data:data.map(d=>d.mood),color:'#9b6dff',label:'Clarity'},
     {data:data.map(d=>d.pain),color:'#ff4d6d',label:'Pain'},
-  ],{...ChartDefaults,plugins:{...ChartDefaults.plugins,legend:{display:true,labels:{color:'#7a86a0',font:{size:10,family:'JetBrains Mono'},boxWidth:8,padding:12}}}},{y:{min:1,max:10}});
-
-  // HRV stats
+  ],{...CD,plugins:{...CD.plugins,legend:{display:true,labels:{color:'#7a86a0',font:{size:10,family:'JetBrains Mono'},boxWidth:8,padding:12}}}},{y:{min:1,max:10}});
   const hrv=data.filter(d=>d.bio_hrv).map(d=>d.bio_hrv);
   const deep=data.filter(d=>d.bio_deep).map(d=>d.bio_deep);
   const avgHrv=hrv.length?Math.round(hrv.reduce((a,b)=>a+b,0)/hrv.length):'-';
   const avgDeep=deep.length?Math.round(deep.reduce((a,b)=>a+b,0)/deep.length):'-';
   const deltaHrv=hrv.length>=2?hrv[hrv.length-1]-hrv[0]:null;
   document.getElementById('bioStats').innerHTML=`
-    <div class="stat-box"><div class="stat-val" style="color:var(--green)">${avgHrv}</div><div class="stat-lbl">Avg HRV</div>${deltaHrv!==null?`<div class="stat-chg ${deltaHrv>=0?'chg-up':'chg-dn'}">${deltaHrv>=0?'+':''}${deltaHrv}ms</div>`:''}
-    </div>
+    <div class="stat-box"><div class="stat-val" style="color:var(--green)">${avgHrv}</div><div class="stat-lbl">Avg HRV</div>${deltaHrv!==null?`<div class="stat-chg ${deltaHrv>=0?'chg-up':'chg-dn'}">${deltaHrv>=0?'+':''}${deltaHrv}ms</div>`:''}</div>
     <div class="stat-box"><div class="stat-val" style="color:var(--purple)">${avgDeep}</div><div class="stat-lbl">Avg Deep</div></div>
     <div class="stat-box"><div class="stat-val" style="color:var(--yellow)">31→?</div><div class="stat-lbl">Baseline</div></div>`;
-
-  mkLine('hrvChart',data.filter(d=>d.bio_hrv).map(d=>d.date.slice(5)),
-    [{data:hrv,color:'#27d488'}],ChartDefaults,{y:{min:0}});
-  mkLine('deepChart',data.filter(d=>d.bio_deep).map(d=>d.date.slice(5)),
-    [{data:deep,color:'#9b6dff'}],ChartDefaults,{y:{min:0}});
+  mkLine('hrvChart',data.filter(d=>d.bio_hrv).map(d=>d.date.slice(5)),[{data:hrv,color:'#27d488'}],CD,{y:{min:0}});
+  mkLine('deepChart',data.filter(d=>d.bio_deep).map(d=>d.date.slice(5)),[{data:deep,color:'#9b6dff'}],CD,{y:{min:0}});
 }
 
 function mkLine(id,labels,datasets,defaults,extraY){
-  const canvas=document.getElementById(id);
-  if(!canvas) return;
-  if(charts[id]) charts[id].destroy();
-  charts[id]=new Chart(canvas,{
-    type:'line',
-    data:{
-      labels,
-      datasets:datasets.map((ds,i)=>({
-        label:ds.label||'',
-        data:ds.data,
-        borderColor:ds.color,
-        backgroundColor:ds.color+'18',
-        borderWidth:2,
-        pointRadius:3,
-        pointBackgroundColor:ds.color,
-        tension:.35,
-        fill:datasets.length===1,
-      }))
-    },
-    options:{...defaults,scales:{
-      x:defaults.scales.x,
-      y:{...defaults.scales.y,...extraY}
-    }}
-  });
+  const canvas=document.getElementById(id);if(!canvas)return;
+  if(charts[id])charts[id].destroy();
+  charts[id]=new Chart(canvas,{type:'line',data:{labels,datasets:datasets.map(ds=>({
+    label:ds.label||'',data:ds.data,borderColor:ds.color,backgroundColor:ds.color+'18',
+    borderWidth:2,pointRadius:3,pointBackgroundColor:ds.color,tension:.35,fill:datasets.length===1,
+  }))},options:{...defaults,scales:{x:defaults.scales.x,y:{...defaults.scales.y,...extraY}}}});
 }
 
-function calcStreak(boolArr){
-  let s=0;
-  for(let i=boolArr.length-1;i>=0;i--){if(boolArr[i])s++;else break;}
-  return s;
-}
+function calcStreak(boolArr){let s=0;for(let i=boolArr.length-1;i>=0;i--){if(boolArr[i])s++;else break;}return s;}
 
 // ══════════════════════════════
 // LABS
@@ -1184,271 +804,144 @@ const LAB_FIELDS=[
 
 function saveLabs(){
   const entry={};
-  LAB_FIELDS.forEach(f=>{
-    const v=document.getElementById(f.id).value;
-    if(v) entry[f.key]=f.key==='date'?v:+v;
-  });
+  LAB_FIELDS.forEach(f=>{const v=document.getElementById(f.id).value;if(v)entry[f.key]=f.key==='date'?v:+v;});
   if(!entry.date){showToast('Please select a date');return;}
   const allLabs=load('labs_v1',[]);
   const idx=allLabs.findIndex(l=>l.date===entry.date);
-  if(idx>=0) allLabs[idx]=entry; else allLabs.push(entry);
+  if(idx>=0)allLabs[idx]=entry;else allLabs.push(entry);
   allLabs.sort((a,b)=>a.date.localeCompare(b.date));
-  store('labs_v1',allLabs);
-  labs=allLabs;
-  renderLabs();
-  showToast('Lab results saved ✓');
+  store('labs_v1',allLabs);labs=allLabs;
+  renderLabs();showToast('Lab results saved ✓');
 }
 
 function renderLabs(){
   const allLabs=load('labs_v1',[]);
-  // compare
   const cmp=document.getElementById('labCompare');
   if(allLabs.length>=2){
     const [prev,latest]=[allLabs[allLabs.length-2],allLabs[allLabs.length-1]];
     cmp.innerHTML=`
-      <div class="compare-col">
-        <div class="compare-date">${prev.date}</div>
-        ${LAB_FIELDS.filter(f=>f.key!=='date'&&prev[f.key]!==undefined).map(f=>`
-          <div class="compare-row">
-            <span class="compare-name">${f.label}</span>
-            <span class="compare-val">${prev[f.key]}<span style="color:var(--dim);font-size:9px"> ${f.unit||''}</span></span>
-          </div>`).join('')}
-      </div>
-      <div class="compare-col">
-        <div class="compare-date" style="color:var(--accent)">${latest.date} <span style="color:var(--green);font-size:9px">latest</span></div>
-        ${LAB_FIELDS.filter(f=>f.key!=='date'&&latest[f.key]!==undefined).map(f=>{
-          const prev_val=prev[f.key];
-          const cur=latest[f.key];
-          const delta=prev_val!==undefined?cur-prev_val:null;
-          const flag=f.high&&(cur>f.high)?'chg-dn':(f.low&&cur<f.low)?'chg-up':'';
-          return`<div class="compare-row">
-            <span class="compare-name">${f.label}</span>
-            <span class="compare-val" ${flag?`style="color:var(--${flag==='chg-up'?'yellow':'red'})"`:''}>
-              ${cur}<span style="color:var(--dim);font-size:9px"> ${f.unit||''}</span>
-              ${delta!==null?`<span style="color:${delta>0?'var(--green)':'var(--red)'};font-size:9px"> ${delta>0?'+':''}${Math.round(delta*10)/10}</span>`:''}
-            </span>
-          </div>`;}).join('')}
-      </div>`;
+      <div class="compare-col"><div class="compare-date">${prev.date}</div>${LAB_FIELDS.filter(f=>f.key!=='date'&&prev[f.key]!==undefined).map(f=>`<div class="compare-row"><span class="compare-name">${f.label}</span><span class="compare-val">${prev[f.key]}<span style="color:var(--dim);font-size:9px"> ${f.unit||''}</span></span></div>`).join('')}</div>
+      <div class="compare-col"><div class="compare-date" style="color:var(--accent)">${latest.date} <span style="color:var(--green);font-size:9px">latest</span></div>${LAB_FIELDS.filter(f=>f.key!=='date'&&latest[f.key]!==undefined).map(f=>{
+        const pv=prev[f.key];const cur=latest[f.key];const delta=pv!==undefined?cur-pv:null;
+        const flag=f.high&&cur>f.high?'chg-dn':(f.low&&cur<f.low?'chg-up':'');
+        return`<div class="compare-row"><span class="compare-name">${f.label}</span><span class="compare-val" ${flag?`style="color:var(--${flag==='chg-up'?'yellow':'red'})"`:''}}>${cur}<span style="color:var(--dim);font-size:9px"> ${f.unit||''}</span>${delta!==null?`<span style="color:${delta>0?'var(--green)':'var(--red)'};font-size:9px"> ${delta>0?'+':''}${Math.round(delta*10)/10}</span>`:''}</span></div>`;
+      }).join('')}</div>`;
   } else if(allLabs.length===1){
     cmp.innerHTML=`<div class="empty" style="grid-column:1/-1"><div class="empty-icon">📋</div>Add a second draw to compare</div>`;
   } else {
     cmp.innerHTML=`<div class="empty" style="grid-column:1/-1"><div class="empty-icon">🔬</div>No labs yet</div>`;
   }
-  // history
   const hist=document.getElementById('labHistory');
   if(!allLabs.length){hist.innerHTML=`<div class="empty"><div class="empty-icon">📋</div>Log your first results above</div>`;return;}
   hist.innerHTML=[...allLabs].reverse().map(entry=>`
-    <div class="lab-entry">
-      <div class="lab-entry-date">${entry.date}</div>
-      <div class="lab-vals">
-        ${LAB_FIELDS.filter(f=>f.key!=='date'&&entry[f.key]!==undefined).map(f=>{
-          const v=entry[f.key];
-          const hi=f.high&&v>f.high;const lo=f.low&&v<f.low;
-          return`<div class="lab-val-chip ${hi?'flag-high':lo?'flag-low':''}">
-            <span class="lab-val-name">${f.label}</span>
-            <span class="lab-val-num">${v}${f.unit?' '+f.unit:''}</span>
-          </div>`;}).join('')}
-      </div>
-    </div>`).join('');
+    <div class="lab-entry"><div class="lab-entry-date">${entry.date}</div><div class="lab-vals">
+      ${LAB_FIELDS.filter(f=>f.key!=='date'&&entry[f.key]!==undefined).map(f=>{
+        const v=entry[f.key];const hi=f.high&&v>f.high;const lo=f.low&&v<f.low;
+        return`<div class="lab-val-chip ${hi?'flag-high':lo?'flag-low':''}"><span class="lab-val-name">${f.label}</span><span class="lab-val-num">${v}${f.unit?' '+f.unit:''}</span></div>`;
+      }).join('')}
+    </div></div>`).join('');
 }
 
 // ══════════════════════════════
-// AI ANALYSIS
+// AI
 // ══════════════════════════════
-function saveApiKey(){
-  const k=document.getElementById('apiKeyInput').value.trim();
-  if(k){store('api_key',k);showToast('API key saved ✓');}
-}
+function saveApiKey(){const k=document.getElementById('apiKeyInput').value.trim();if(k){store('api_key',k);showToast('API key saved ✓');}}
 
 function buildContext(){
-  const allDays=load('days_v2',[]).slice(-30);
-  const allLabs=load('labs_v1',[]);
+  const allDays=load('days_v2',[]).slice(-30);const allLabs=load('labs_v1',[]);
   const avg=(arr,k)=>{const v=arr.filter(d=>d[k]).map(d=>d[k]);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length*10)/10:null;};
   return {
-    patient:{name:'Branson',age:54,height:'6\'1"',weight:'195lbs',location:'Draper UT'},
-    protocol:{
-      fasting:'17-19 hours daily, eating window 3-10pm, hard cutoff 8pm',
-      activity:'120+ days/year alpine skiing (winter AM fasted) + mountain biking (summer PM)',
-      trt:'Testosterone 50mg/week IM',
-      nad:'NAD+ 50mg SubQ 3x/week',
-      mb:'Methylene Blue 10mg/day',
-      spine:'L4/L5 disc herniation, L5 nerve root contact, right foot neuropathy (big toe, 2nd toe, ball of foot). Surgery declined.',
-      physician:'Dr. Nicholas Kanaan MD, Peak Healthspan, Salt Lake City',
-    },
-    recentDays:allDays.slice(-14).map(d=>({
-      date:d.date,compliance:d.compliance,sleep:d.sleep,energy:d.energy,pain:d.pain,mood:d.mood,
-      hrv:d.bio_hrv,deepSleep:d.bio_deep,note:d.note||''
-    })),
-    averages:{
-      compliance:avg(allDays,'compliance'),sleep:avg(allDays,'sleep'),energy:avg(allDays,'energy'),
-      pain:avg(allDays,'pain'),mood:avg(allDays,'mood'),hrv:avg(allDays,'bio_hrv'),deepSleep:avg(allDays,'bio_deep'),
-    },
-    baseline:{hrv:31,deepSleep:39,vo2max:38,totalSleep:6.7},
-    labs:allLabs.slice(-3),
+    patient:{name:'Branson',age:54,height:"6'1\"",weight:'195lbs',location:'Draper UT'},
+    protocol:{fasting:'17-19 hours daily. Eating window 3 PM to 8 PM hard cutoff.',activity:'120+ active days/year. Alpine skiing (winter, AM fasted, done by midday). Mountain biking (summer, PM near eating window).',supplements:['Methylene Blue 10mg fasted AM daily — MAO-A inhibitor, morning THC ski use overlap flagged for Dr. Kanaan','NAD+ 50mg SubQ fasted AM Mon/Wed/Fri','Alpha Lipoic Acid 600mg fasted AM daily (corrected from evening)','Ketone IQ BHB — fasted AM rest days / 45 min pre-activity active days','Frog Fuel + Vitamin C 100-200mg — 45-60 min pre-activity active days','ApexLabs 1-2 scoops — ALL active days 3 PM post-activity (ski AND bike); rest days 5-6 PM','Complete Protein 40-50g — 3 PM active days','Creatine 3-5g — 3 PM with protein active days; main meal rest days. NEW.','Fatty15 100mg — main meal','Omega-3 EPA/DHA 2-3g — main meal. NEW. Highest priority addition.','Vitamin D3+K2 — main meal pending labs','Testosterone 50mg IM — weekly Tuesdays','Magnesium Glycinate 400mg — 9-9:30 PM standalone pre-sleep','Cannabis THC ~5mg increments — afternoon only pre-6 PM. Morning ski + MB interaction documented.'],spine:'L4/L5 herniation, L5 nerve root contact confirmed MRI. Right foot neuropathy: big toe, 2nd toe, ball of foot. Sensory only, no motor deficit. STABLE x6 months. Surgery declined. HBOT + BPC-157 pending with Dr. Kanaan.',physician:'Dr. Nicholas Kanaan MD, Peak Healthspan, Salt Lake City UT (385) 396-5750',elevation:'Home valley 4800ft. Ski resort 8200-10500ft. Blood O2 dips high 80s overnight at elevation. Location tracked as valley, mountain, or travel.',flags:'MB MAO-A inhibitor + morning THC = interaction flagged. Daily THC suppresses HRV/REM. Sleep apnea suspected: nocturnal resp spikes 28.5 br/min vs 13 baseline, deep sleep 39 min, HRV 31ms.'},
+    recentDays:allDays.slice(-14).map(d=>({date:d.date,compliance:d.compliance,location:d.location||'valley',sleep:d.sleep,energy:d.energy,pain:d.pain,mood:d.mood,hrv:d.bio_hrv,deepSleep:d.bio_deep,note:d.note||''})),
+    averages:{compliance:avg(allDays,'compliance'),sleep:avg(allDays,'sleep'),energy:avg(allDays,'energy'),pain:avg(allDays,'pain'),mood:avg(allDays,'mood'),hrv:avg(allDays,'bio_hrv'),deepSleep:avg(allDays,'bio_deep')},
+    baseline:{hrv:31,deepSleep:39,vo2max:38,totalSleep:6.7},labs:allLabs.slice(-3),
   };
 }
 
 const PROMPTS={
-  correlations:`You are analyzing longitudinal health data for Branson, a 54-year-old active male with an L4/L5 herniated disc and L5 nerve neuropathy. His baseline biometrics are: HRV 31ms (target 50-80ms), deep sleep 39 min (target 60-90min), VO2 max ~38.
-
-Using the data provided, identify the strongest correlations you can find between:
-- Protocol compliance and next-day HRV/sleep quality
-- Pain scores and sleep quality
-- Energy levels and compliance
-
-Be specific about what the data actually shows. If there's insufficient data for a correlation, say so honestly. Keep your response focused and under 300 words.`,
-
-  appointment:`Generate a concise pre-appointment brief for Dr. Nicholas Kanaan MD at Peak Healthspan. This is what Branson would hand to the physician at the start of a visit.
-
-Format:
-SINCE LAST VISIT
-- Key metric changes (HRV, deep sleep, labs if available)
-- Protocol compliance rate
-- Subjective trend (sleep, energy, pain, clarity)
-
-CURRENT CONCERNS
-- Top 2-3 items based on trends
-
-QUESTIONS FOR DR. KANAAN
-- Generate 3 specific questions based on the data
-
-Keep it clinical, concise, and under 250 words.`,
-
-  weekly:`Generate a weekly protocol performance summary for Branson.
-
-Cover:
-1. Compliance rate this week vs prior week
-2. Subjective metric averages with trend direction
-3. Biometric highlights if data available
-4. One specific recommendation based on the data pattern
-5. One thing that appears to be working
-
-Keep it encouraging but honest. Under 250 words.`,
-
-  neuropathy:`Analyze the trend in Branson's L5 nerve neuropathy (right big toe, 2nd toe, ball of foot) using his pain scores and subjective data.
-
-His context: L4/L5 disc herniation with nerve contact (no restriction). Surgery declined. Currently adding Alpha Lipoic Acid 600mg/day. Awaiting HBOT and BPC-157 from Dr. Kanaan.
-
-From the pain score data:
-- Is there a downward trend (improvement)?
-- Are there any correlations with compliance or other metrics?
-- At current trajectory, what would you estimate for timeline of meaningful improvement?
-
-Be honest about data limitations. Under 200 words.`,
+  correlations:`You are analyzing longitudinal health data for Branson, a 54-year-old active male with an L4/L5 herniated disc and L5 nerve neuropathy. Baseline: HRV 31ms (target 50-80ms), deep sleep 39 min (target 60-90min), VO2 max ~38.\n\nUsing the data, identify the strongest correlations between:\n- Protocol compliance and next-day HRV/sleep quality\n- Pain scores and sleep quality\n- Energy levels and compliance\n\nBe specific. If insufficient data, say so honestly. Under 300 words.`,
+  appointment:`Generate a concise pre-appointment brief for Dr. Nicholas Kanaan MD at Peak Healthspan.\n\nSINCE LAST VISIT\n- Key metric changes (HRV, deep sleep, labs if available)\n- Protocol compliance rate\n- Subjective trend\n\nCURRENT CONCERNS\n- Top 2-3 items based on trends\n\nQUESTIONS FOR DR. KANAAN\n- 3 specific questions based on the data\n\nClinical, concise, under 250 words.`,
+  weekly:`Generate a weekly protocol performance summary.\n\n1. Compliance rate this week vs prior week\n2. Subjective metric averages with trend direction\n3. Biometric highlights if data available\n4. One specific recommendation based on the data\n5. One thing that appears to be working\n\nEncouraging but honest. Under 250 words.`,
+  neuropathy:`Analyze the trend in Branson's L5 nerve neuropathy (right big toe, 2nd toe, ball of foot) using pain scores and subjective data.\n\nContext: L4/L5 herniation with nerve contact. Surgery declined. Right foot symptoms have been STABLE x6 months — this is the baseline. Alpha Lipoic Acid 600mg/day now being taken fasted AM for optimal absorption (ALADIN/SYDNEY trial dose). HBOT series and BPC-157 pending with Dr. Kanaan.\n\n- Is there a downward trend (improvement) or holding stable?\n- Any correlations with compliance or other metrics?\n- Are the fasted AM ALA timing and new Omega-3 likely to help based on the data trajectory?\n\nHonest about data limitations. Under 200 words.`,
 };
 
 async function runAnalysis(type){
   const key=load('api_key',null);
   if(!key){showToast('Add your API key in the AI tab first');return;}
-
-  const resp=document.getElementById('aiResponse');
-  const body=document.getElementById('aiBody');
+  const resp=document.getElementById('aiResponse');const body=document.getElementById('aiBody');
   resp.classList.add('visible');
   body.innerHTML=`<div class="ai-loading"><div class="ai-spinner"></div> Analyzing your data…</div>`;
   resp.scrollIntoView({behavior:'smooth',block:'nearest'});
-
-  const ctx=buildContext();
-  const prompt=PROMPTS[type];
-
   try{
-    const res=await fetch('https://api.anthropic.com/v1/messages',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({
-        model:'claude-sonnet-4-20250514',
-        max_tokens:1000,
-        system:`You are a longevity medicine AI assistant analyzing personal health tracking data. Be specific, data-driven, and clinically useful. The patient is Branson, 54, working with Dr. Nicholas Kanaan MD at Peak Healthspan in Salt Lake City.`,
-        messages:[{role:'user',content:`${prompt}\n\nHere is the patient data:\n${JSON.stringify(ctx,null,2)}`}]
-      })
-    });
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,
+        system:'You are a longevity medicine AI assistant analyzing personal health tracking data. Be specific, data-driven, and clinically useful. The patient is Branson, 54, working with Dr. Nicholas Kanaan MD at Peak Healthspan in Salt Lake City.',
+        messages:[{role:'user',content:`${PROMPTS[type]}\n\nPatient data:\n${JSON.stringify(buildContext(),null,2)}`}]})});
     const data=await res.json();
     const text=data.content?.map(c=>c.text||'').join('')||'No response received.';
     body.innerHTML=`<div class="ai-response-body">${text}</div>`;
-  }catch(e){
-    body.innerHTML=`<div class="ai-response-body" style="color:var(--red)">Error: ${e.message}</div>`;
-  }
+  }catch(e){body.innerHTML=`<div class="ai-response-body" style="color:var(--red)">Error: ${e.message}</div>`;}
 }
 
 // ══════════════════════════════
-// TAI CHI WALKING PROGRAM
+// TAI CHI
 // ══════════════════════════════
-const TC_PROGRAM = [
-  {
-    week: 1, title: 'Foundation — Root & Shift',
-    focus: 'Learn the core mechanics. No fancy moves — just weight transfer, posture, and waking up your right foot proprioception.',
-    duration: '6–8 min',
-    sessions: [
-      { day: 1, name: 'Rooted Standing', cues: ['Stand feet shoulder-width, knees soft (never locked)', 'Spine tall — imagine a thread pulling crown of head up', 'Relax jaw, shoulders, hands', 'Feel all four corners of each foot pressing floor', 'Right foot: consciously press big toe and ball of foot down', 'Hold 2 min, then slow 6-step walk forward and back × 3'] },
-      { day: 2, name: 'Weight Shift Drill', cues: ['Stand feet together, arms loose at sides', 'Slowly shift 100% weight to left foot (3 sec)', 'Feel right foot float light — big toe stays in contact', 'Shift back center (3 sec), then right (3 sec)', '10 full cycles, eyes open then 5 cycles eyes closed', 'This is your L5 rehab core move — do it deliberately'] },
-      { day: 3, name: 'Heel-Toe Walk', cues: ['Walk in slow motion — each step takes 3 full seconds', 'Place heel first, roll through arch, push off big toe', 'Right foot: really feel the big toe push-off (neuropathy rehab)', 'Arms drift naturally, don\'t force them', 'Walk 10 steps forward, pause, 10 steps back × 4', 'Keep chin parallel to floor — no looking down'] },
-      { day: 4, name: 'Rest or Gentle Standing', cues: ['Active rest day — just 2 min rooted standing', 'Focus on breathing: 4 sec inhale, 6 sec exhale', 'Activates parasympathetic system — this is your HRV session', 'No walking required today'] },
-      { day: 5, name: 'Single-Leg Hold', cues: ['From standing, slowly lift right knee to hip height (2 sec)', 'Hold 5 seconds — feel left foot grip floor', 'Lower (2 sec), switch sides', '8 reps each leg — this is harder than it sounds with L5 involvement', 'Use a wall for light fingertip support if needed', 'Track: can you hold 5 sec right leg without grabbing wall?'] },
-      { day: 6, name: 'Full Walk Sequence', cues: ['Combine all week 1 elements into one flow', '2 min rooted standing → weight shift × 6 → heel-toe walk × 5 min', 'Focus: smooth transitions, no jerky corrections', 'Right foot intention: every step, feel the ground under your toes', 'End with 1 min standing, 4-6 breath cycles'] },
-      { day: 7, name: 'Rest Day', cues: ['Full rest — let nervous system consolidate the new patterns', 'Optional: 5 min gentle standing only', 'Notice: any change in right foot sensation this week?'] },
-    ]
-  },
-  {
-    week: 2, title: 'Flow — Arm Integration & Core',
-    focus: 'Add arm movement and begin engaging deep core stabilizers. The slow arm arcs drive rotational core activation without loading the disc.',
-    duration: '8–10 min',
-    sessions: [
-      { day: 1, name: 'Wave Arms Standing', cues: ['From rooted standing, float arms forward to shoulder height (4 sec)', 'Let them drift back down (4 sec) — like seaweed in slow current', 'Shoulders stay relaxed and down throughout', '10 cycles — this trains scapular control and shoulder mobility', 'Notice: any tension in lower back? Soften knees if so'] },
-      { day: 2, name: 'Walking with Arm Swing', cues: ['Heel-toe walk with opposite arm swinging gently', 'Right foot forward = left arm drifts forward (natural gait)', 'Keep swing small and relaxed — no forced pumping', 'This crossbody pattern activates deep core (transverse abdominis)', '10 steps forward, turn slowly, 10 back × 5'] },
-      { day: 3, name: 'Cloud Hands Walk', cues: ['Arms move in slow horizontal arcs as you walk', 'Right arm sweeps left as left foot steps, then reverses', 'Torso rotates gently — this is core work, not just arms', 'Extremely slow — each step + arm arc = 4 full seconds', 'This is the signature tai chi movement for spinal health'] },
-      { day: 4, name: 'Rest or Breathing Walk', cues: ['Slow stroll with breath coordination only', 'Inhale for 3 steps, exhale for 3 steps', 'No arm focus today — parasympathetic recovery session'] },
-      { day: 5, name: 'Single-Leg + Arm Arc', cues: ['Lift right knee while left arm floats up (like a balance scale)', 'Hold 5 sec, then reverse', 'This trains cross-body stability — critical for skiing balance', '8 reps each side', 'Progress goal: try 8 sec hold on right leg today'] },
-      { day: 6, name: 'Full Week 2 Flow', cues: ['2 min standing → wave arms × 8 → cloud hands walk 4 min → single-leg holds × 6 each', 'Aim for one continuous flowing session with no pauses', 'Core intention: feel your belly gently drawn in throughout'] },
-      { day: 7, name: 'Rest Day', cues: ['Full rest', 'Reflect: has right foot sensation changed at all since week 1?', 'Log your observation in the notes'] },
-    ]
-  },
-  {
-    week: 3, title: 'Depth — Slow & Deliberate',
-    focus: 'Slow everything down further. Counter-intuitive but week 3 is harder than week 2 — slower movement demands more neuromuscular control and balance.',
-    duration: '10 min',
-    sessions: [
-      { day: 1, name: 'Ultra-Slow Walk', cues: ['Each step now takes 5–6 full seconds', 'Heel strikes floor in total silence — zero impact', 'This pace is almost uncomfortable at first — that\'s the point', 'Right foot: feel the ground before committing weight', '5 steps forward, pause 10 sec, 5 back × 6'] },
-      { day: 2, name: 'Diagonal Weight Shift', cues: ['Feet wider than shoulder width', 'Shift weight diagonally — front-left to back-right etc.', 'Traces an X pattern through your stance', 'Engages all four stabilizing muscle groups around L4/L5', '8 full X-patterns, slow and controlled'] },
-      { day: 3, name: 'Eyes Closed Walk', cues: ['Clear a safe 6-foot path (hallway works well)', 'Walk heel-toe with eyes closed — 5 steps only', 'This forces your right foot proprioception to actually work', 'Compare: does right foot feel less certain than left?', 'This gap is exactly what you\'re training to close'] },
-      { day: 4, name: 'Rest or Standing', cues: ['Rest or 3 min rooted standing with breath focus', 'Notice your HRV this morning — expect it trending up by now'] },
-      { day: 5, name: 'Core Hold Walk', cues: ['Gently draw navel toward spine (30% effort — not a crunch)', 'Walk with this subtle core engagement for full session', 'This is how you protect L4/L5 during all movement', 'Breathe normally — if you can\'t breathe, you\'re gripping too hard'] },
-      { day: 6, name: 'Full Week 3 Flow', cues: ['Ultra-slow walk 3 min → cloud hands 3 min → eyes-closed walk 4 steps × 6 → core hold walk 2 min', 'Continuous flow — no stopping between elements', 'This is your longest session yet at ~10 min'] },
-      { day: 7, name: 'Rest Day', cues: ['Full rest', 'Optional: 3 min standing meditation, track HRV tonight'] },
-    ]
-  },
-  {
-    week: 4, title: 'Integration — Make It Yours',
-    focus: 'Build your own daily 8-minute flow you can sustain indefinitely. The goal is a practice you\'ll still be doing in 20 years.',
-    duration: '8–10 min (sustainable)',
-    sessions: [
-      { day: 1, name: 'Design Your Flow', cues: ['Pick your 3 favorite moves from weeks 1–3', 'String them into an 8-min sequence that feels natural', 'Suggested: rooted standing (2 min) → cloud hands walk (3 min) → single-leg holds (2 min) → breath walk (1 min)', 'There\'s no wrong answer — what feels good for your body?'] },
-      { day: 2, name: 'Outdoor Session', cues: ['Take your practice outside — grass is ideal for proprioception', 'Uneven ground is actually better for L5 rehab than flat floor', 'Fasted morning sunlight hits circadian rhythm and testosterone production simultaneously', 'Combine with your methylene blue window'] },
-      { day: 3, name: 'Ski Prep Focus', cues: ['This session mirrors the demands of alpine skiing', 'Begin in athletic stance — knees bent deeper than usual', 'Single-leg holds × 10 each side at this depth', 'Lateral weight shifts simulating edge-to-edge transitions', 'Core hold throughout — this is your off-season ski training'] },
-      { day: 4, name: 'Rest', cues: ['Full rest', 'Notice: compare your right foot sensation today vs week 1 day 1'] },
-      { day: 5, name: 'HRV Optimization Session', cues: ['Slow everything to maximum parasympathetic effect', '4-sec inhale, 6-sec exhale throughout entire session', 'Extremely slow movement — heart rate should stay under 90', 'This is your dedicated HRV-boosting session of the week', 'Best done immediately after waking, before checking phone'] },
-      { day: 6, name: 'Your Personal Routine Run-Through', cues: ['Run your designed flow from Day 1 of this week', 'Time yourself — does it feel like 8 min? Adjust if needed', 'This is now your permanent morning practice', 'Congratulations — you\'ve built a lifetime habit'] },
-      { day: 7, name: 'Reflect & Plan', cues: ['Rest day with reflection', 'Review: balance quality scores week 1 vs week 4', 'Review: right foot sensation log', 'Decision: continue week 4 flow indefinitely (recommended) or add 5 min to challenge', 'Log a full note on what changed over 4 weeks'] },
-    ]
-  },
+const TC_PROGRAM=[
+  {week:1,title:'Foundation — Root & Shift',focus:'Learn the core mechanics. No fancy moves — just weight transfer, posture, and waking up your right foot proprioception.',duration:'6–8 min',sessions:[
+    {day:1,name:'Rooted Standing',cues:['Stand feet shoulder-width, knees soft (never locked)','Spine tall — imagine a thread pulling crown of head up','Relax jaw, shoulders, hands','Feel all four corners of each foot pressing floor','Right foot: consciously press big toe and ball of foot down','Hold 2 min, then slow 6-step walk forward and back × 3']},
+    {day:2,name:'Weight Shift Drill',cues:['Stand feet together, arms loose at sides','Slowly shift 100% weight to left foot (3 sec)','Feel right foot float light — big toe stays in contact','Shift back center (3 sec), then right (3 sec)','10 full cycles, eyes open then 5 cycles eyes closed','This is your L5 rehab core move — do it deliberately']},
+    {day:3,name:'Heel-Toe Walk',cues:['Walk in slow motion — each step takes 3 full seconds','Place heel first, roll through arch, push off big toe','Right foot: really feel the big toe push-off (neuropathy rehab)','Arms drift naturally, don\'t force them','Walk 10 steps forward, pause, 10 steps back × 4','Keep chin parallel to floor — no looking down']},
+    {day:4,name:'Rest or Gentle Standing',cues:['Active rest day — just 2 min rooted standing','Focus on breathing: 4 sec inhale, 6 sec exhale','Activates parasympathetic system — this is your HRV session','No walking required today']},
+    {day:5,name:'Single-Leg Hold',cues:['From standing, slowly lift right knee to hip height (2 sec)','Hold 5 seconds — feel left foot grip floor','Lower (2 sec), switch sides','8 reps each leg — this is harder than it sounds with L5 involvement','Use a wall for light fingertip support if needed','Track: can you hold 5 sec right leg without grabbing wall?']},
+    {day:6,name:'Full Walk Sequence',cues:['Combine all week 1 elements into one flow','2 min rooted standing → weight shift × 6 → heel-toe walk × 5 min','Focus: smooth transitions, no jerky corrections','Right foot intention: every step, feel the ground under your toes','End with 1 min standing, 4-6 breath cycles']},
+    {day:7,name:'Rest Day',cues:['Full rest — let nervous system consolidate the new patterns','Optional: 5 min gentle standing only','Notice: any change in right foot sensation this week?']},
+  ]},
+  {week:2,title:'Flow — Arm Integration & Core',focus:'Add arm movement and begin engaging deep core stabilizers. The slow arm arcs drive rotational core activation without loading the disc.',duration:'8–10 min',sessions:[
+    {day:1,name:'Wave Arms Standing',cues:['From rooted standing, float arms forward to shoulder height (4 sec)','Let them drift back down (4 sec) — like seaweed in slow current','Shoulders stay relaxed and down throughout','10 cycles — this trains scapular control and shoulder mobility','Notice: any tension in lower back? Soften knees if so']},
+    {day:2,name:'Walking with Arm Swing',cues:['Heel-toe walk with opposite arm swinging gently','Right foot forward = left arm drifts forward (natural gait)','Keep swing small and relaxed — no forced pumping','This crossbody pattern activates deep core (transverse abdominis)','10 steps forward, turn slowly, 10 back × 5']},
+    {day:3,name:'Cloud Hands Walk',cues:['Arms move in slow horizontal arcs as you walk','Right arm sweeps left as left foot steps, then reverses','Torso rotates gently — this is core work, not just arms','Extremely slow — each step + arm arc = 4 full seconds','This is the signature tai chi movement for spinal health']},
+    {day:4,name:'Rest or Breathing Walk',cues:['Slow stroll with breath coordination only','Inhale for 3 steps, exhale for 3 steps','No arm focus today — parasympathetic recovery session']},
+    {day:5,name:'Single-Leg + Arm Arc',cues:['Lift right knee while left arm floats up (like a balance scale)','Hold 5 sec, then reverse','This trains cross-body stability — critical for skiing balance','8 reps each side','Progress goal: try 8 sec hold on right leg today']},
+    {day:6,name:'Full Week 2 Flow',cues:['2 min standing → wave arms × 8 → cloud hands walk 4 min → single-leg holds × 6 each','Aim for one continuous flowing session with no pauses','Core intention: feel your belly gently drawn in throughout']},
+    {day:7,name:'Rest Day',cues:['Full rest','Reflect: has right foot sensation changed at all since week 1?','Log your observation in the notes']},
+  ]},
+  {week:3,title:'Depth — Slow & Deliberate',focus:'Slow everything down further. Week 3 is harder than week 2 — slower movement demands more neuromuscular control.',duration:'10 min',sessions:[
+    {day:1,name:'Ultra-Slow Walk',cues:['Each step now takes 5–6 full seconds','Heel strikes floor in total silence — zero impact','This pace is almost uncomfortable at first — that\'s the point','Right foot: feel the ground before committing weight','5 steps forward, pause 10 sec, 5 back × 6']},
+    {day:2,name:'Diagonal Weight Shift',cues:['Feet wider than shoulder width','Shift weight diagonally — front-left to back-right etc.','Traces an X pattern through your stance','Engages all four stabilizing muscle groups around L4/L5','8 full X-patterns, slow and controlled']},
+    {day:3,name:'Eyes Closed Walk',cues:['Clear a safe 6-foot path (hallway works well)','Walk heel-toe with eyes closed — 5 steps only','This forces your right foot proprioception to actually work','Compare: does right foot feel less certain than left?','This gap is exactly what you\'re training to close']},
+    {day:4,name:'Rest or Standing',cues:['Rest or 3 min rooted standing with breath focus','Notice your HRV this morning — expect it trending up by now']},
+    {day:5,name:'Core Hold Walk',cues:['Gently draw navel toward spine (30% effort — not a crunch)','Walk with this subtle core engagement for full session','This is how you protect L4/L5 during all movement','Breathe normally — if you can\'t breathe, you\'re gripping too hard']},
+    {day:6,name:'Full Week 3 Flow',cues:['Ultra-slow walk 3 min → cloud hands 3 min → eyes-closed walk 4 steps × 6 → core hold walk 2 min','Continuous flow — no stopping between elements','This is your longest session yet at ~10 min']},
+    {day:7,name:'Rest Day',cues:['Full rest','Optional: 3 min standing meditation, track HRV tonight']},
+  ]},
+  {week:4,title:'Integration — Make It Yours',focus:"Build your own daily 8-minute flow you can sustain indefinitely. The goal is a practice you'll still be doing in 20 years.",duration:'8–10 min (sustainable)',sessions:[
+    {day:1,name:'Design Your Flow',cues:['Pick your 3 favorite moves from weeks 1–3','String them into an 8-min sequence that feels natural','Suggested: rooted standing (2 min) → cloud hands walk (3 min) → single-leg holds (2 min) → breath walk (1 min)',"There's no wrong answer — what feels good for your body?"]},
+    {day:2,name:'Outdoor Session',cues:['Take your practice outside — grass is ideal for proprioception','Uneven ground is actually better for L5 rehab than flat floor','Fasted morning sunlight hits circadian rhythm and testosterone production simultaneously','Combine with your methylene blue window']},
+    {day:3,name:'Ski Prep Focus',cues:['This session mirrors the demands of alpine skiing','Begin in athletic stance — knees bent deeper than usual','Single-leg holds × 10 each side at this depth','Lateral weight shifts simulating edge-to-edge transitions','Core hold throughout — this is your off-season ski training']},
+    {day:4,name:'Rest',cues:['Full rest','Notice: compare your right foot sensation today vs week 1 day 1']},
+    {day:5,name:'HRV Optimization Session',cues:['Slow everything to maximum parasympathetic effect','4-sec inhale, 6-sec exhale throughout entire session','Extremely slow movement — heart rate should stay under 90','This is your dedicated HRV-boosting session of the week','Best done immediately after waking, before checking phone']},
+    {day:6,name:'Your Personal Routine Run-Through',cues:['Run your designed flow from Day 1 of this week','Time yourself — does it feel like 8 min? Adjust if needed','This is now your permanent morning practice','Congratulations — you\'ve built a lifetime habit']},
+    {day:7,name:'Reflect & Plan',cues:['Rest day with reflection','Review: balance quality scores week 1 vs week 4','Review: right foot sensation log','Decision: continue week 4 flow indefinitely (recommended) or add 5 min to challenge','Log a full note on what changed over 4 weeks']},
+  ]},
 ];
 
-let tcCurrentWeek = 1;
+let tcCurrentWeek=1;
 
-function tcSetWeek(n, el) {
-  tcCurrentWeek = n;
-  document.querySelectorAll('#tcWeekTabs .range-tab').forEach(t => t.classList.remove('active'));
-  el.classList.add('active');
-  renderTcWeek();
+function tcSetWeek(n,el){
+  tcCurrentWeek=n;
+  document.querySelectorAll('#tcWeekTabs .range-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');renderTcWeek();
 }
 
-function renderTcWeek() {
-  const week = TC_PROGRAM[tcCurrentWeek - 1];
-  const sessions = load('tc_sessions', []);
-  const content = document.getElementById('tcWeekContent');
-
-  const weekTitles = ['Foundation — Root & Shift', 'Flow — Arm Integration & Core', 'Depth — Slow & Deliberate', 'Integration — Make It Yours'];
-  document.getElementById('tcWeekLabel').textContent = weekTitles[tcCurrentWeek - 1];
-
-  content.innerHTML = `
+function renderTcWeek(){
+  const week=TC_PROGRAM[tcCurrentWeek-1];
+  const sessions=load('tc_sessions',[]);
+  const content=document.getElementById('tcWeekContent');
+  const weekTitles=['Foundation — Root & Shift','Flow — Arm Integration & Core','Depth — Slow & Deliberate','Integration — Make It Yours'];
+  document.getElementById('tcWeekLabel').textContent=weekTitles[tcCurrentWeek-1];
+  content.innerHTML=`
     <div class="section">
       <div class="section-title">Week ${week.week} · ${week.title}</div>
       <div class="card" style="background:rgba(29,233,182,.05);border-color:rgba(29,233,182,.15);">
@@ -1456,233 +949,236 @@ function renderTcWeek() {
         <div style="margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--teal);">⏱ ${week.duration} · Fasted morning</div>
       </div>
     </div>
-    <div class="section">
-      <div class="section-title">Sessions</div>
-      ${week.sessions.map(s => {
-        const key = `w${week.week}d${s.day}`;
-        const done = sessions.includes(key);
-        return `
-        <div class="card" style="${done ? 'opacity:.6;' : ''}border-left:3px solid ${done ? 'var(--teal)' : 'var(--border2)'};">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:${s.day === 4 || s.day === 7 ? '0' : '10px'};">
-            <div>
-              <div style="font-size:14px;font-weight:700;">Day ${s.day} — ${s.name}</div>
-              ${done ? '<div style="font-size:10px;color:var(--teal);margin-top:2px;">✓ Complete</div>' : ''}
-            </div>
-            <button onclick="tcMarkDone('w${week.week}d${s.day}',this)" style="
-              padding:6px 12px;border-radius:8px;border:1px solid ${done ? 'var(--teal)' : 'var(--border2)'};
-              background:${done ? 'rgba(29,233,182,.1)' : 'var(--s2)'};
-              color:${done ? 'var(--teal)' : 'var(--dim)'};
-              font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;
-            ">${done ? '✓ Done' : 'Mark Done'}</button>
-          </div>
-          ${s.cues.length > 0 ? `
-          <div style="display:flex;flex-direction:column;gap:5px;">
-            ${s.cues.map(c => `
-              <div style="display:flex;gap:8px;align-items:flex-start;">
-                <span style="color:var(--teal);font-size:12px;flex-shrink:0;margin-top:1px;">›</span>
-                <span style="font-size:12px;color:var(--mid);line-height:1.5;">${c}</span>
-              </div>`).join('')}
-          </div>` : ''}
-        </div>`;
-      }).join('')}
+    <div class="section"><div class="section-title">Sessions</div>
+    ${week.sessions.map(s=>{
+      const key=`w${week.week}d${s.day}`;const done=sessions.includes(key);
+      return`<div class="card" style="${done?'opacity:.6;':''}border-left:3px solid ${done?'var(--teal)':'var(--border2)'};">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:${s.cues.length?'10px':'0'};">
+          <div><div style="font-size:14px;font-weight:700;">Day ${s.day} — ${s.name}</div>${done?'<div style="font-size:10px;color:var(--teal);margin-top:2px;">✓ Complete</div>':''}</div>
+          <button onclick="tcMarkDone('w${week.week}d${s.day}',this)" style="padding:6px 12px;border-radius:8px;border:1px solid ${done?'var(--teal)':'var(--border2)'};background:${done?'rgba(29,233,182,.1)':'var(--s2)'};color:${done?'var(--teal)':'var(--dim)'};font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;">${done?'✓ Done':'Mark Done'}</button>
+        </div>
+        ${s.cues.length?`<div style="display:flex;flex-direction:column;gap:5px;">${s.cues.map(c=>`<div style="display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--teal);font-size:12px;flex-shrink:0;margin-top:1px;">›</span><span style="font-size:12px;color:var(--mid);line-height:1.5;">${c}</span></div>`).join('')}</div>`:''}
+      </div>`;}).join('')}
     </div>`;
-
   updateTcProgress();
 }
 
-function tcMarkDone(key, btn) {
-  const sessions = load('tc_sessions', []);
-  const idx = sessions.indexOf(key);
-  if (idx >= 0) {
-    sessions.splice(idx, 1);
-  } else {
-    sessions.push(key);
-  }
-  store('tc_sessions', sessions);
-  renderTcWeek();
-  updateTcProgress();
-  if (!sessions.includes(key) === false) showToast('Session logged ✓');
+function tcMarkDone(key,btn){
+  const sessions=load('tc_sessions',[]);
+  const idx=sessions.indexOf(key);
+  if(idx>=0)sessions.splice(idx,1);else{sessions.push(key);showToast('Session logged ✓');}
+  store('tc_sessions',sessions);renderTcWeek();updateTcProgress();
 }
 
-function updateTcProgress() {
-  const sessions = load('tc_sessions', []);
-  const total = 28;
-  const done = sessions.length;
-  const pct = Math.round(done / total * 100);
-  const bar = document.getElementById('tcProgressBar');
-  if (bar) bar.style.width = pct + '%';
-  const lbl = document.getElementById('tcProgressLabel');
-  if (lbl) lbl.textContent = `${done} of ${total} sessions complete`;
-
-  // current week based on progress
-  const wk = Math.min(4, Math.floor(done / 7) + 1);
-  const wkEl = document.getElementById('tcWeekPct');
-  if (wkEl) wkEl.textContent = `Week ${wk}`;
-
-  // streak
-  const tcLogs = load('tc_logs', []);
-  let streak = 0;
-  const today = todayKey();
-  const sorted = [...tcLogs].sort((a, b) => b.date.localeCompare(a.date));
-  for (let i = 0; i < sorted.length; i++) {
-    const expected = new Date();
-    expected.setDate(expected.getDate() - i);
-    const exp = expected.toISOString().slice(0, 10);
-    if (sorted[i] && sorted[i].date === exp) streak++;
-    else break;
+function updateTcProgress(){
+  const sessions=load('tc_sessions',[]);const total=28;const done=sessions.length;
+  const pct=Math.round(done/total*100);
+  const bar=document.getElementById('tcProgressBar');if(bar)bar.style.width=pct+'%';
+  const lbl=document.getElementById('tcProgressLabel');if(lbl)lbl.textContent=`${done} of ${total} sessions complete`;
+  const wkEl=document.getElementById('tcWeekPct');if(wkEl)wkEl.textContent=`Week ${Math.min(4,Math.floor(done/7)+1)}`;
+  const tcLogs=load('tc_logs',[]);let streak=0;
+  const sorted=[...tcLogs].sort((a,b)=>b.date.localeCompare(a.date));
+  for(let i=0;i<sorted.length;i++){
+    const exp=new Date();exp.setDate(exp.getDate()-i);
+    if(sorted[i]&&sorted[i].date===exp.toISOString().slice(0,10))streak++;else break;
   }
-  const streakEl = document.getElementById('tcStreakNum');
-  if (streakEl) streakEl.textContent = streak;
+  const streakEl=document.getElementById('tcStreakNum');if(streakEl)streakEl.textContent=streak;
 }
 
-function saveTcSession() {
-  const duration = document.getElementById('tc_duration').value;
-  const foot = document.getElementById('tc_foot').value;
-  const balance = document.getElementById('tc_balance').value;
-  const note = document.getElementById('tc_note').value;
-
-  const entry = {
-    date: todayKey(),
-    duration: duration ? +duration : null,
-    foot,
-    balance: +balance,
-    note,
-    saved: new Date().toISOString(),
-  };
-
-  const logs = load('tc_logs', []);
-  const idx = logs.findIndex(l => l.date === todayKey());
-  if (idx >= 0) logs[idx] = entry; else logs.push(entry);
-  logs.sort((a, b) => a.date.localeCompare(b.date));
-  store('tc_logs', logs);
-
-  renderTcHistory();
-  updateTcProgress();
-  showToast('Session logged ✓');
-
-  document.getElementById('tc_duration').value = '';
-  document.getElementById('tc_foot').value = '';
-  document.getElementById('tc_balance').value = 5;
-  document.getElementById('tc_balance_val').textContent = '5';
-  document.getElementById('tc_note').value = '';
+function saveTcSession(){
+  const entry={date:todayKey(),duration:+document.getElementById('tc_duration').value||null,foot:document.getElementById('tc_foot').value,balance:+document.getElementById('tc_balance').value,note:document.getElementById('tc_note').value,saved:new Date().toISOString()};
+  const logs=load('tc_logs',[]);const idx=logs.findIndex(l=>l.date===todayKey());
+  if(idx>=0)logs[idx]=entry;else logs.push(entry);
+  logs.sort((a,b)=>a.date.localeCompare(b.date));store('tc_logs',logs);
+  renderTcHistory();updateTcProgress();showToast('Session logged ✓');
+  document.getElementById('tc_duration').value='';document.getElementById('tc_foot').value='';
+  document.getElementById('tc_balance').value=5;document.getElementById('tc_balance_val').textContent='5';
+  document.getElementById('tc_note').value='';
 }
 
-function renderTcHistory() {
-  const logs = load('tc_logs', []);
-  const hist = document.getElementById('tcHistory');
-  if (!logs.length) {
-    hist.innerHTML = '<div class="empty"><div class="empty-icon">🥋</div>Log your first session above</div>';
-    return;
-  }
-  const footColors = { normal: 'var(--green)', tingle: 'var(--yellow)', numb: 'var(--dim)', pain: 'var(--red)', improved: 'var(--teal)' };
-  hist.innerHTML = [...logs].reverse().slice(0, 14).map(l => `
+function renderTcHistory(){
+  const logs=load('tc_logs',[]);const hist=document.getElementById('tcHistory');
+  if(!logs.length){hist.innerHTML='<div class="empty"><div class="empty-icon">🥋</div>Log your first session above</div>';return;}
+  const fc={normal:'var(--green)',tingle:'var(--yellow)',numb:'var(--dim)',pain:'var(--red)',improved:'var(--teal)'};
+  hist.innerHTML=[...logs].reverse().slice(0,14).map(l=>`
     <div class="card" style="margin-bottom:8px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
         <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--mid);">${l.date}</span>
         <div style="display:flex;gap:6px;align-items:center;">
-          ${l.duration ? `<span style="font-size:11px;color:var(--dim);">${l.duration} min</span>` : ''}
-          ${l.foot ? `<span style="font-size:11px;font-weight:700;color:${footColors[l.foot]||'var(--mid)'};">${l.foot}</span>` : ''}
+          ${l.duration?`<span style="font-size:11px;color:var(--dim);">${l.duration} min</span>`:''}
+          ${l.foot?`<span style="font-size:11px;font-weight:700;color:${fc[l.foot]||'var(--mid)'};">${l.foot}</span>`:''}
           <span style="font-size:13px;font-weight:800;color:var(--teal);font-family:'JetBrains Mono',monospace;">${l.balance}/10</span>
         </div>
       </div>
-      ${l.note ? `<div style="font-size:12px;color:var(--mid);line-height:1.5;">${l.note}</div>` : ''}
+      ${l.note?`<div style="font-size:12px;color:var(--mid);line-height:1.5;">${l.note}</div>`:''}
     </div>`).join('');
 }
 
-function initTaiChi() {
-  renderTcWeek();
-  renderTcHistory();
-  updateTcProgress();
-}
+function initTaiChi(){renderTcWeek();renderTcHistory();updateTcProgress();}
 
-
+// ══════════════════════════════
+// BACKUP
+// ══════════════════════════════
 function refreshExportStats(){
-  const allDays=load('days_v2',[]);
-  const allLabs=load('labs_v1',[]);
-  const el=document.getElementById('exportStats');
-  if(!el) return;
-  el.textContent=`${allDays.length} daily check-ins · ${allLabs.length} lab entries`;
+  const el=document.getElementById('exportStats');if(!el)return;
+  el.textContent=`${load('days_v2',[]).length} daily check-ins · ${load('labs_v1',[]).length} lab entries`;
 }
 
 function exportData(){
-  const allDays=load('days_v2',[]);
-  const allLabs=load('labs_v1',[]);
+  const allDays=load('days_v2',[]);const allLabs=load('labs_v1',[]);
   if(!allDays.length&&!allLabs.length){showToast('No data to export yet');return;}
-  const payload={
-    exported:new Date().toISOString(),
-    version:2,
-    patient:'Branson',
-    days:allDays,
-    labs:allLabs,
-    tc_sessions:load('tc_sessions',[]),
-    tc_logs:load('tc_logs',[]),
-  };
+  const payload={exported:new Date().toISOString(),version:2,patient:'Branson',days:allDays,labs:allLabs,tc_sessions:load('tc_sessions',[]),tc_logs:load('tc_logs',[])};
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
-  const url=URL.createObjectURL(blob);
-  const d=new Date();
+  const url=URL.createObjectURL(blob);const d=new Date();
   const fname=`protocol-backup-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
-  const a=document.createElement('a');
-  a.href=url;a.download=fname;
-  document.body.appendChild(a);a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+  const a=document.createElement('a');a.href=url;a.download=fname;
+  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
   showToast('Backup exported ✓');
 }
 
 function importData(event){
-  const file=event.target.files[0];
-  if(!file) return;
+  const file=event.target.files[0];if(!file)return;
   const reader=new FileReader();
   reader.onload=e=>{
     try{
       const payload=JSON.parse(e.target.result);
-      if(!payload.days||!payload.labs) throw new Error('Invalid backup file');
-      // merge — keep newer entries, don't overwrite newer data with older
-      const existingDays=load('days_v2',[]);
-      const existingLabs=load('labs_v1',[]);
-      const mergeDays=[...existingDays];
-      payload.days.forEach(d=>{
-        if(!mergeDays.find(x=>x.date===d.date)) mergeDays.push(d);
-      });
+      if(!payload.days||!payload.labs)throw new Error('Invalid backup file');
+      const mergeDays=[...load('days_v2',[])];
+      payload.days.forEach(d=>{if(!mergeDays.find(x=>x.date===d.date))mergeDays.push(d);});
       mergeDays.sort((a,b)=>a.date.localeCompare(b.date));
-      const mergeLabs=[...existingLabs];
-      payload.labs.forEach(l=>{
-        if(!mergeLabs.find(x=>x.date===l.date)) mergeLabs.push(l);
-      });
+      const mergeLabs=[...load('labs_v1',[])];
+      payload.labs.forEach(l=>{if(!mergeLabs.find(x=>x.date===l.date))mergeLabs.push(l);});
       mergeLabs.sort((a,b)=>a.date.localeCompare(b.date));
-      store('days_v2',mergeDays);
-      store('labs_v1',mergeLabs);
-      if(payload.tc_sessions) store('tc_sessions', payload.tc_sessions);
-      if(payload.tc_logs) store('tc_logs', payload.tc_logs);
-      const status=document.getElementById('importStatus');
-      status.style.display='block';
+      store('days_v2',mergeDays);store('labs_v1',mergeLabs);
+      if(payload.tc_sessions)store('tc_sessions',payload.tc_sessions);
+      if(payload.tc_logs)store('tc_logs',payload.tc_logs);
+      const status=document.getElementById('importStatus');status.style.display='block';
       status.textContent=`✓ Imported ${payload.days.length} check-ins and ${payload.labs.length} lab entries from ${payload.exported?.slice(0,10)||'backup'}`;
-      refreshExportStats();
-      showToast('Backup imported ✓');
-    }catch(err){
-      showToast('Import failed — invalid file');
-    }
+      refreshExportStats();showToast('Backup imported ✓');
+    }catch(err){showToast('Import failed — invalid file');}
   };
-  reader.readAsText(file);
-  event.target.value='';
+  reader.readAsText(file);event.target.value='';
 }
 
 // ══════════════════════════════
-// UTILS
+// PAST DAY EDITOR
 // ══════════════════════════════
-function showToast(msg){
-  const t=document.getElementById('toast');
-  t.textContent=msg;t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'),2500);
+let pastLocation = 'valley';
+
+function openPastEditor() {
+  // Default date to yesterday
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  const yStr = yesterday.toISOString().slice(0,10);
+  document.getElementById('pastDate').value = yStr;
+  document.getElementById('pastDate').max = yStr; // can't edit today or future
+  loadPastDay(yStr);
+  document.getElementById('pastModalOverlay').classList.add('open');
+  document.getElementById('pastModalSheet').classList.add('open');
+}
+
+function closePastEditor() {
+  document.getElementById('pastModalOverlay').classList.remove('open');
+  document.getElementById('pastModalSheet').classList.remove('open');
+}
+
+function setPastLocation(loc) {
+  pastLocation = loc;
+  document.getElementById('pastLocValley').className = 'loc-btn' + (loc==='valley' ? ' active-valley' : '');
+  document.getElementById('pastLocMountain').className = 'loc-btn' + (loc==='mountain' ? ' active-mountain' : '');
+  document.getElementById('pastLocTravel').className = 'loc-btn' + (loc==='travel' ? ' active-travel' : '');
+}
+
+function updatePastSlider(metric, val) {
+  document.getElementById('past'+metric.charAt(0).toUpperCase()+metric.slice(1)+'Val').textContent = val;
+  document.getElementById('past'+metric.charAt(0).toUpperCase()+metric.slice(1)+'Emoji').textContent = EMOJIS[metric][val] || '·';
+}
+
+function loadPastDay(dateStr) {
+  if (!dateStr) return;
+  document.getElementById('pastEditorContent').style.display = 'block';
+  document.getElementById('pastEditorEmpty').style.display = 'none';
+  document.getElementById('pastSaveStatus').style.display = 'none';
+  document.getElementById('pastSaveBtn').textContent = 'Save Past Day';
+  document.getElementById('pastSaveBtn').style.background = '';
+
+  // Load existing data if present
+  const existing = load('day_' + dateStr, null);
+  if (existing) {
+    setPastLocation(existing.location || 'valley');
+    document.getElementById('pastCompliance').value = existing.compliance || '';
+    ['sleep','energy','pain','mood'].forEach(m => {
+      const val = existing[m] || 5;
+      document.getElementById('past'+m.charAt(0).toUpperCase()+m.slice(1)+'Slider').value = val;
+      updatePastSlider(m, val);
+    });
+    document.getElementById('past_hrv').value = existing.bio_hrv || '';
+    document.getElementById('past_deep').value = existing.bio_deep || '';
+    document.getElementById('past_sleep').value = existing.bio_sleep || '';
+    document.getElementById('past_rhr').value = existing.bio_rhr || '';
+    document.getElementById('pastNote').value = existing.note || '';
+  } else {
+    // Reset to defaults
+    setPastLocation('valley');
+    document.getElementById('pastCompliance').value = '';
+    ['sleep','energy','pain','mood'].forEach(m => {
+      document.getElementById('past'+m.charAt(0).toUpperCase()+m.slice(1)+'Slider').value = 5;
+      updatePastSlider(m, 5);
+    });
+    ['past_hrv','past_deep','past_sleep','past_rhr','pastNote'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+  }
+}
+
+function savePastDay() {
+  const dateStr = document.getElementById('pastDate').value;
+  if (!dateStr) { showToast('Select a date first'); return; }
+
+  const compliance = +document.getElementById('pastCompliance').value || null;
+  const entry = {
+    date: dateStr,
+    compliance: compliance,
+    location: pastLocation,
+    sleep: +document.getElementById('pastSleepSlider').value,
+    energy: +document.getElementById('pastEnergySlider').value,
+    pain: +document.getElementById('pastPainSlider').value,
+    mood: +document.getElementById('pastMoodSlider').value,
+    bio_hrv: +document.getElementById('past_hrv').value || null,
+    bio_deep: +document.getElementById('past_deep').value || null,
+    bio_sleep: +document.getElementById('past_sleep').value || null,
+    bio_rhr: +document.getElementById('past_rhr').value || null,
+    note: document.getElementById('pastNote').value,
+    saved: new Date().toISOString(),
+    backfilled: true,
+  };
+
+  store('day_' + dateStr, entry);
+  const allDays = load('days_v2', []);
+  const idx = allDays.findIndex(d => d.date === dateStr);
+  if (idx >= 0) allDays[idx] = entry; else allDays.push(entry);
+  allDays.sort((a,b) => a.date.localeCompare(b.date));
+  store('days_v2', allDays);
+  days = allDays;
+
+  const btn = document.getElementById('pastSaveBtn');
+  btn.textContent = '✓ Saved';
+  btn.style.background = 'var(--green)';
+  document.getElementById('pastSaveStatus').style.display = 'block';
+  showToast('Past day saved ✓');
+  setTimeout(() => { btn.textContent = 'Save Past Day'; btn.style.background = ''; }, 2000);
 }
 
 // ══════════════════════════════
-// INIT
+// UTILS & INIT
 // ══════════════════════════════
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+
 initToday();
 refreshExportStats();
 const savedKey=load('api_key',null);
-if(savedKey) document.getElementById('apiKeyInput').value=savedKey;
+if(savedKey)document.getElementById('apiKeyInput').value=savedKey;
 </script>
 </body>
 </html>
