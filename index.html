@@ -192,6 +192,29 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
 .past-day-btn-icon{font-size:18px;}
 .toast{position:fixed;bottom:calc(var(--nav-h) + var(--safe-bottom) + 12px);left:50%;transform:translateX(-50%) translateY(20px);background:var(--s3);border:1px solid var(--border2);border-radius:10px;padding:10px 18px;font-size:13px;font-weight:600;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap;z-index:200;}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+/* ── IV PROTOCOL CARD ── */
+.iv-wrap{margin:12px 18px 0;}
+.iv-hdr{display:flex;align-items:center;gap:8px;margin-bottom:8px;cursor:pointer;}
+.iv-pill{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:20px;background:rgba(255,112,67,.15);color:var(--orange);white-space:nowrap;}
+.iv-name{font-size:13px;font-weight:700;color:var(--mid);flex:1;}
+.iv-meta{font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--dim);}
+.iv-chevron{font-size:12px;color:var(--dim);transition:transform .2s;}
+.iv-chevron.open{transform:rotate(90deg);}
+.iv-card{background:rgba(255,112,67,.05);border:1px solid rgba(255,112,67,.2);border-radius:14px;padding:14px;margin-bottom:10px;}
+.iv-done-banner{display:flex;align-items:center;gap:10px;padding:10px 13px;background:rgba(255,112,67,.1);border:1px solid rgba(255,112,67,.25);border-radius:10px;margin-bottom:10px;}
+.iv-done-icon{font-size:20px;}
+.iv-done-text{font-size:13px;font-weight:700;color:var(--orange);}
+.iv-done-sub{font-size:11px;color:var(--mid);margin-top:1px;}
+.iv-log-btn{display:block;width:100%;padding:12px;background:rgba(255,112,67,.15);border:1.5px solid rgba(255,112,67,.3);border-radius:10px;color:var(--orange);font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;letter-spacing:.02em;text-align:center;}
+.iv-log-btn:active{transform:scale(.98);opacity:.85;}
+.iv-log-btn.done{background:rgba(255,112,67,.25);border-color:var(--orange);}
+.iv-compound{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,112,67,.1);}
+.iv-compound:last-child{border-bottom:none;padding-bottom:0;}
+.iv-compound-dot{width:6px;height:6px;border-radius:50%;background:var(--orange);flex-shrink:0;margin-top:5px;}
+.iv-compound-name{font-size:13px;font-weight:700;flex:1;}
+.iv-compound-note{font-size:11px;color:var(--mid);margin-top:2px;line-height:1.4;}
+.iv-interval-note{font-size:11px;color:var(--mid);text-align:center;margin-top:10px;font-family:'JetBrains Mono',monospace;}
+.iv-not-counted{font-size:10px;color:var(--dim);text-align:center;margin-top:6px;letter-spacing:.04em;}
 </style>
 </head>
 <body>
@@ -231,6 +254,36 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
       <div>
         <div class="cutoff-title">8:00 PM — Hard Food Cutoff</div>
         <div class="cutoff-sub">Digestion blocks core temp drop needed for deep sleep.</div>
+      </div>
+    </div>
+
+    <!-- IV PROTOCOL — optional, not counted in compliance % -->
+    <div class="iv-wrap">
+      <div class="iv-hdr" onclick="toggleIV(this)">
+        <div class="iv-pill">Every 4–6 wks</div>
+        <div class="iv-name">💉 IV Protocol</div>
+        <div class="iv-meta" id="ivIntervalMeta"></div>
+        <div class="iv-chevron">›</div>
+      </div>
+      <div id="ivContent" style="display:none;">
+        <div class="iv-card">
+          <div id="ivDoneBanner" style="display:none;"></div>
+          <div style="display:flex;flex-direction:column;gap:0;">
+            <div class="iv-compound"><div class="iv-compound-dot"></div><div><div class="iv-compound-name">Glutathione</div><div class="iv-compound-note">Master antioxidant reset. IV is the only effective delivery route.</div></div></div>
+            <div class="iv-compound"><div class="iv-compound-dot"></div><div><div class="iv-compound-name">Vitamin C</div><div class="iv-compound-note">Amplifies glutathione + collagen synthesis systemically.</div></div></div>
+            <div class="iv-compound"><div class="iv-compound-dot"></div><div><div class="iv-compound-name">Magnesium</div><div class="iv-compound-note">Systemic repletion. Oral Mag Glycinate bridges between sessions.</div></div></div>
+            <div class="iv-compound"><div class="iv-compound-dot"></div><div><div class="iv-compound-name">B12 + B Complex</div><div class="iv-compound-note">Critical for L5 nerve myelin. Confirm serum B12 in bloodwork.</div></div></div>
+            <div class="iv-compound"><div class="iv-compound-dot"></div><div><div class="iv-compound-name">Glycine + Glutamine</div><div class="iv-compound-note">Glutathione precursors, collagen support, gut integrity during fasting.</div></div></div>
+            <div class="iv-compound"><div class="iv-compound-dot"></div><div><div class="iv-compound-name">Lysine + Arginine</div><div class="iv-compound-note">Collagen cross-linking + nitric oxide / vascular function.</div></div></div>
+            <div class="iv-compound"><div class="iv-compound-dot"></div><div><div class="iv-compound-name">Zinc</div><div class="iv-compound-note">Immune function, testosterone metabolism. IV ensures full absorption.</div></div></div>
+            <div class="iv-compound"><div class="iv-compound-dot"></div><div><div class="iv-compound-name">Toradol + Dexamethasone</div><div class="iv-compound-note">Acute L4/L5 flare management. Discuss transitioning to HBOT + BPC-157.</div></div></div>
+          </div>
+          <div style="margin-top:14px;">
+            <button class="iv-log-btn" id="ivLogBtn" onclick="logIV()">Mark IV Session Done</button>
+            <div class="iv-interval-note" id="ivIntervalNote"></div>
+            <div class="iv-not-counted">✦ Not counted toward daily protocol %</div>
+          </div>
+        </div>
       </div>
     </div>
     <div class="quick-log">
@@ -856,6 +909,7 @@ function buildContext(){
     recentDays:allDays.slice(-14).map(d=>({date:d.date,compliance:d.compliance,location:d.location||'valley',sleep:d.sleep,energy:d.energy,pain:d.pain,mood:d.mood,hrv:d.bio_hrv,deepSleep:d.bio_deep,note:d.note||''})),
     averages:{compliance:avg(allDays,'compliance'),sleep:avg(allDays,'sleep'),energy:avg(allDays,'energy'),pain:avg(allDays,'pain'),mood:avg(allDays,'mood'),hrv:avg(allDays,'bio_hrv'),deepSleep:avg(allDays,'bio_deep')},
     baseline:{hrv:31,deepSleep:39,vo2max:38,totalSleep:6.7},labs:allLabs.slice(-3),
+    iv_sessions:load('iv_sessions',[]).slice(-6),
   };
 }
 
@@ -1027,7 +1081,7 @@ function refreshExportStats(){
 function exportData(){
   const allDays=load('days_v2',[]);const allLabs=load('labs_v1',[]);
   if(!allDays.length&&!allLabs.length){showToast('No data to export yet');return;}
-  const payload={exported:new Date().toISOString(),version:2,patient:'Branson',days:allDays,labs:allLabs,tc_sessions:load('tc_sessions',[]),tc_logs:load('tc_logs',[])};
+  const payload={exported:new Date().toISOString(),version:2,patient:'Branson',days:allDays,labs:allLabs,tc_sessions:load('tc_sessions',[]),tc_logs:load('tc_logs',[]),iv_sessions:load('iv_sessions',[])};
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob);const d=new Date();
   const fname=`protocol-backup-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
@@ -1052,6 +1106,7 @@ function importData(event){
       store('days_v2',mergeDays);store('labs_v1',mergeLabs);
       if(payload.tc_sessions)store('tc_sessions',payload.tc_sessions);
       if(payload.tc_logs)store('tc_logs',payload.tc_logs);
+      if(payload.iv_sessions)store('iv_sessions',payload.iv_sessions);
       const status=document.getElementById('importStatus');status.style.display='block';
       status.textContent=`✓ Imported ${payload.days.length} check-ins and ${payload.labs.length} lab entries from ${payload.exported?.slice(0,10)||'backup'}`;
       refreshExportStats();showToast('Backup imported ✓');
@@ -1171,11 +1226,116 @@ function savePastDay() {
 }
 
 // ══════════════════════════════
+// IV PROTOCOL
+// ══════════════════════════════
+function toggleIV(hdr) {
+  const content = document.getElementById('ivContent');
+  const chv = hdr.querySelector('.iv-chevron');
+  const open = content.style.display !== 'none';
+  content.style.display = open ? 'none' : 'block';
+  chv.classList.toggle('open', !open);
+}
+
+function getIVHistory() { return load('iv_sessions', []); }
+
+function ivDaysSince() {
+  const sessions = getIVHistory();
+  if (!sessions.length) return null;
+  const last = sessions[sessions.length - 1].date;
+  const diff = Math.floor((new Date() - new Date(last)) / 86400000);
+  return diff;
+}
+
+function renderIVStatus() {
+  const sessions = getIVHistory();
+  const daysSince = ivDaysSince();
+  const meta = document.getElementById('ivIntervalMeta');
+  const note = document.getElementById('ivIntervalNote');
+  const banner = document.getElementById('ivDoneBanner');
+  const btn = document.getElementById('ivLogBtn');
+  const todayStr = todayKey();
+  const doneToday = sessions.length && sessions[sessions.length-1].date === todayStr;
+
+  if (!sessions.length) {
+    meta.textContent = 'No sessions logged';
+    note.textContent = 'Log your first session below';
+    banner.style.display = 'none';
+    btn.textContent = 'Mark IV Session Done';
+    btn.classList.remove('done');
+    return;
+  }
+
+  const lastDate = sessions[sessions.length-1].date;
+  const count = sessions.length;
+
+  if (doneToday) {
+    meta.textContent = '✓ Done today';
+    btn.textContent = '✓ Logged';
+    btn.classList.add('done');
+    banner.style.display = 'flex';
+    banner.innerHTML = `<div class="iv-done-icon">💉</div><div><div class="iv-done-text">IV Session Complete</div><div class="iv-done-sub">Session #${count} · ${lastDate} · Next in 4–6 weeks</div></div>`;
+  } else {
+    btn.textContent = 'Mark IV Session Done';
+    btn.classList.remove('done');
+    banner.style.display = 'none';
+    meta.textContent = `${daysSince}d ago`;
+  }
+
+  // Interval note
+  if (daysSince !== null && !doneToday) {
+    let urgency = '', color = 'var(--mid)';
+    if (daysSince >= 42) { urgency = '⚠️ Overdue — schedule now'; color = 'var(--red)'; }
+    else if (daysSince >= 28) { urgency = '📅 Due — schedule this week'; color = 'var(--yellow)'; }
+    else { urgency = `Next window: day ${28 - daysSince}–${42 - daysSince}`; }
+    note.style.color = color;
+    note.textContent = `Last session: ${lastDate} (${daysSince}d ago) · ${urgency}`;
+  } else if (doneToday) {
+    note.style.color = 'var(--dim)';
+    note.textContent = `${count} total sessions logged · Next window: ~4–6 weeks`;
+  }
+}
+
+function logIV() {
+  const sessions = getIVHistory();
+  const todayStr = todayKey();
+  if (sessions.length && sessions[sessions.length-1].date === todayStr) {
+    // Undo if tapped again same day
+    sessions.pop();
+    store('iv_sessions', sessions);
+    renderIVStatus();
+    showToast('IV session removed');
+    return;
+  }
+  sessions.push({ date: todayStr, logged: new Date().toISOString() });
+  store('iv_sessions', sessions);
+  // Also persist in day entry for AI context
+  const dayEntry = load('day_' + todayStr, {});
+  dayEntry.iv_done = true;
+  store('day_' + todayStr, dayEntry);
+  renderIVStatus();
+  showToast('IV session logged ✓');
+}
+
+function initIVStatus() {
+  renderIVStatus();
+  // Update the header meta without opening
+  const daysSince = ivDaysSince();
+  const sessions = getIVHistory();
+  const todayStr = todayKey();
+  const doneToday = sessions.length && sessions[sessions.length-1].date === todayStr;
+  const meta = document.getElementById('ivIntervalMeta');
+  if (!sessions.length) meta.textContent = 'No sessions logged';
+  else if (doneToday) meta.textContent = '✓ Done today';
+  else meta.textContent = `${daysSince}d ago`;
+}
+
+// ══════════════════════════════
 // UTILS & INIT
 // ══════════════════════════════
 function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
 
 initToday();
+initIVStatus();
 refreshExportStats();
 const savedKey=load('api_key',null);
 if(savedKey)document.getElementById('apiKeyInput').value=savedKey;
